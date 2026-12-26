@@ -4,25 +4,25 @@
       "questions": 18,
       "first": 11,
       "top3": 14,
-      "median_ms": 3.44
+      "median_ms": 2.3
     },
     "vector": {
       "questions": 18,
       "first": 14,
       "top3": 16,
-      "median_ms": 12.93
+      "median_ms": 11.51
     },
     "rrf": {
       "questions": 18,
       "first": 15,
       "top3": 16,
-      "median_ms": 17.23
+      "median_ms": 15.81
     },
     "hybrid": {
       "questions": 18,
       "first": 14,
       "top3": 17,
-      "median_ms": 16.43
+      "median_ms": 13.16
     },
     "hybrid_after_gate": {
       "correct": 11,
@@ -38,25 +38,25 @@
       "text": [
         "OPT-11"
       ],
-      "text_ms": 71.47,
+      "text_ms": 8.25,
       "vector": [
         "OPT-12",
         "OPT-11",
         "SYS-54"
       ],
-      "vector_ms": 27.21,
+      "vector_ms": 16.73,
       "rrf": [
         "OPT-11",
         "OPT-12",
         "SYS-54"
       ],
-      "rrf_ms": 20.97,
+      "rrf_ms": 16.22,
       "hybrid": [
         "OPT-11",
         "OPT-12",
         "SYS-54"
       ],
-      "hybrid_ms": 33.59,
+      "hybrid_ms": 15.64,
       "decision": "OPT-11"
     },
     {
@@ -66,25 +66,25 @@
       "text": [
         "OPT-12"
       ],
-      "text_ms": 3.17,
+      "text_ms": 2.31,
       "vector": [
         "OPT-12",
         "NET-22",
         "OPT-13"
       ],
-      "vector_ms": 12.02,
+      "vector_ms": 11.76,
       "rrf": [
         "OPT-12",
         "NET-22",
         "OPT-13"
       ],
-      "rrf_ms": 22.4,
+      "rrf_ms": 16.52,
       "hybrid": [
         "OPT-12",
         "SYS-54",
         "NET-22"
       ],
-      "hybrid_ms": 17.45,
+      "hybrid_ms": 13.31,
       "decision": "OPT-12"
     },
     {
@@ -94,25 +94,25 @@
       "text": [
         "OPT-13"
       ],
-      "text_ms": 4.97,
+      "text_ms": 2.06,
       "vector": [
         "OPT-13",
         "OPT-12",
         "OPT-11"
       ],
-      "vector_ms": 19.43,
+      "vector_ms": 11.09,
       "rrf": [
         "OPT-13",
         "OPT-12",
         "OPT-11"
       ],
-      "rrf_ms": 17.23,
+      "rrf_ms": 20.25,
       "hybrid": [
         "OPT-13",
         "OPT-12",
         "OPT-11"
       ],
-      "hybrid_ms": 17.1,
+      "hybrid_ms": 28.97,
       "decision": "OPT-13"
     },
     {
@@ -124,25 +124,25 @@
         "NET-22",
         "OPT-11"
       ],
-      "text_ms": 3.8,
+      "text_ms": 4.24,
       "vector": [
         "NET-21",
         "NET-22",
         "OPT-11"
       ],
-      "vector_ms": 22.28,
+      "vector_ms": 23.83,
       "rrf": [
         "NET-21",
         "NET-22",
         "OPT-11"
       ],
-      "rrf_ms": 20.7,
+      "rrf_ms": 15.25,
       "hybrid": [
         "NET-21",
         "NET-22",
         "OPT-11"
       ],
-      "hybrid_ms": 17.66,
+      "hybrid_ms": 17.33,
       "decision": "NET-21"
     },
     {
@@ -153,25 +153,25 @@
         "NET-22",
         "QA-42"
       ],
-      "text_ms": 4.28,
+      "text_ms": 2.05,
       "vector": [
         "OPT-11",
         "SYS-54",
         "NET-22"
       ],
-      "vector_ms": 14.15,
+      "vector_ms": 12.56,
       "rrf": [
         "NET-22",
         "QA-42",
         "OPT-11"
       ],
-      "rrf_ms": 17.63,
+      "rrf_ms": 14.66,
       "hybrid": [
         "NET-22",
         "QA-42",
         "OPT-11"
       ],
-      "hybrid_ms": 24.5,
+      "hybrid_ms": 12.04,
       "decision": "NET-22"
     },
     {
@@ -181,25 +181,25 @@
       "text": [
         "ID-31"
       ],
-      "text_ms": 5.12,
+      "text_ms": 2.24,
       "vector": [
         "ID-31",
         "ID-32",
         "SYS-53"
       ],
-      "vector_ms": 14.21,
+      "vector_ms": 18.42,
       "rrf": [
         "ID-31",
         "ID-32",
         "SYS-53"
       ],
-      "rrf_ms": 17.22,
+      "rrf_ms": 11.46,
       "hybrid": [
         "ID-31",
         "ID-32",
         "SYS-53"
       ],
-      "hybrid_ms": 19.14,
+      "hybrid_ms": 14.5,
       "decision": "ID-31"
     },
     {
@@ -209,25 +209,25 @@
       "text": [
         "ID-32"
       ],
-      "text_ms": 3.67,
+      "text_ms": 2.3,
       "vector": [
         "ID-32",
         "QA-43",
-        "QA-42"
+        "ID-31"
       ],
-      "vector_ms": 13.85,
+      "vector_ms": 10.85,
       "rrf": [
         "ID-32",
         "QA-43",
-        "QA-42"
+        "ID-31"
       ],
-      "rrf_ms": 24.77,
+      "rrf_ms": 21.64,
       "hybrid": [
         "ID-32",
         "SYS-54",
         "QA-43"
       ],
-      "hybrid_ms": 22.8,
+      "hybrid_ms": 13.0,
       "decision": "ID-32"
     },
     {
@@ -235,25 +235,25 @@
       "query": "Einwandfreie Produkte werden reihenweise aussortiert.",
       "expected": "QA-41",
       "text": [],
-      "text_ms": 4.39,
+      "text_ms": 1.76,
       "vector": [
         "QA-42",
         "SYS-52",
         "QA-43"
       ],
-      "vector_ms": 20.58,
+      "vector_ms": 60.71,
       "rrf": [
         "QA-42",
         "SYS-52",
         "QA-43"
       ],
-      "rrf_ms": 24.7,
+      "rrf_ms": 15.71,
       "hybrid": [
         "QA-42",
         "SYS-52",
         "QA-43"
       ],
-      "hybrid_ms": 14.87,
+      "hybrid_ms": 11.49,
       "decision": null
     },
     {
@@ -265,25 +265,25 @@
         "QA-41",
         "QA-42"
       ],
-      "text_ms": 4.62,
+      "text_ms": 2.47,
       "vector": [
         "QA-42",
         "SYS-54",
         "OPT-11"
       ],
-      "vector_ms": 15.26,
+      "vector_ms": 11.26,
       "rrf": [
         "QA-42",
         "OPT-13",
         "QA-41"
       ],
-      "rrf_ms": 44.48,
+      "rrf_ms": 11.2,
       "hybrid": [
         "QA-42",
         "QA-41",
         "OPT-13"
       ],
-      "hybrid_ms": 21.58,
+      "hybrid_ms": 11.24,
       "decision": "QA-42"
     },
     {
@@ -291,25 +291,25 @@
       "query": "Der gemessene Durchmesser passt nicht zum Referenzmaß.",
       "expected": "QA-43",
       "text": [],
-      "text_ms": 2.06,
+      "text_ms": 1.56,
       "vector": [
         "QA-43",
         "SYS-54",
         "ID-32"
       ],
-      "vector_ms": 10.41,
+      "vector_ms": 10.16,
       "rrf": [
         "QA-43",
         "SYS-54",
         "ID-32"
       ],
-      "rrf_ms": 13.35,
+      "rrf_ms": 15.27,
       "hybrid": [
         "QA-43",
         "SYS-54",
         "ID-32"
       ],
-      "hybrid_ms": 13.53,
+      "hybrid_ms": 11.66,
       "decision": null
     },
     {
@@ -321,25 +321,25 @@
         "SYS-54",
         "OPT-11"
       ],
-      "text_ms": 5.03,
+      "text_ms": 2.46,
       "vector": [
         "OPT-11",
         "NET-22",
-        "NET-21"
+        "SYS-54"
       ],
-      "vector_ms": 10.42,
+      "vector_ms": 9.41,
       "rrf": [
         "OPT-11",
         "SYS-54",
         "OPT-12"
       ],
-      "rrf_ms": 22.62,
+      "rrf_ms": 11.72,
       "hybrid": [
         "OPT-11",
         "SYS-51",
         "SYS-54"
       ],
-      "hybrid_ms": 11.54,
+      "hybrid_ms": 11.39,
       "decision": "OPT-11"
     },
     {
@@ -347,25 +347,25 @@
       "query": "Seit dem Update ist die Zykluszeit zu hoch.",
       "expected": "SYS-52",
       "text": [],
-      "text_ms": 1.74,
+      "text_ms": 1.97,
       "vector": [
         "SYS-52",
         "QA-43",
         "QA-41"
       ],
-      "vector_ms": 11.55,
+      "vector_ms": 10.11,
       "rrf": [
         "SYS-52",
         "QA-43",
         "QA-41"
       ],
-      "rrf_ms": 11.63,
+      "rrf_ms": 11.68,
       "hybrid": [
         "SYS-52",
         "QA-43",
         "QA-41"
       ],
-      "hybrid_ms": 15.75,
+      "hybrid_ms": 11.04,
       "decision": null
     },
     {
@@ -375,25 +375,25 @@
       "text": [
         "SYS-53"
       ],
-      "text_ms": 21.4,
+      "text_ms": 2.1,
       "vector": [
         "SYS-53",
         "NET-22",
-        "ID-32"
+        "SYS-54"
       ],
-      "vector_ms": 40.61,
+      "vector_ms": 9.74,
       "rrf": [
         "SYS-53",
         "NET-22",
-        "ID-32"
+        "SYS-54"
       ],
-      "rrf_ms": 18.57,
+      "rrf_ms": 12.18,
       "hybrid": [
         "SYS-53",
         "QA-41",
         "QA-42"
       ],
-      "hybrid_ms": 18.8,
+      "hybrid_ms": 12.27,
       "decision": "SYS-53"
     },
     {
@@ -403,25 +403,25 @@
       "text": [
         "SYS-54"
       ],
-      "text_ms": 4.54,
+      "text_ms": 2.01,
       "vector": [
         "SYS-54",
         "OPT-12",
         "OPT-11"
       ],
-      "vector_ms": 15.73,
+      "vector_ms": 9.17,
       "rrf": [
         "SYS-54",
         "OPT-12",
         "OPT-11"
       ],
-      "rrf_ms": 17.92,
+      "rrf_ms": 12.12,
       "hybrid": [
         "SYS-54",
         "OPT-12",
         "OPT-11"
       ],
-      "hybrid_ms": 11.35,
+      "hybrid_ms": 12.27,
       "decision": "SYS-54"
     },
     {
@@ -431,25 +431,25 @@
       "text": [
         "CAM-61"
       ],
-      "text_ms": 2.08,
+      "text_ms": 2.57,
       "vector": [
         "CAM-61",
         "CAM-62",
         "CAM-63"
       ],
-      "vector_ms": 9.56,
+      "vector_ms": 10.42,
       "rrf": [
         "CAM-61",
         "CAM-62",
         "CAM-63"
       ],
-      "rrf_ms": 10.38,
+      "rrf_ms": 12.83,
       "hybrid": [
         "CAM-61",
         "CAM-62",
         "CAM-63"
       ],
-      "hybrid_ms": 13.45,
+      "hybrid_ms": 10.13,
       "decision": "CAM-61"
     },
     {
@@ -461,25 +461,25 @@
         "CAM-62",
         "CAM-63"
       ],
-      "text_ms": 2.93,
+      "text_ms": 2.6,
       "vector": [
         "CAM-62",
         "CAM-64",
         "CAM-61"
       ],
-      "vector_ms": 8.63,
+      "vector_ms": 11.13,
       "rrf": [
         "CAM-62",
         "CAM-64",
         "CAM-63"
       ],
-      "rrf_ms": 9.95,
+      "rrf_ms": 15.94,
       "hybrid": [
         "CAM-64",
         "CAM-62",
         "CAM-63"
       ],
-      "hybrid_ms": 11.93,
+      "hybrid_ms": 12.26,
       "decision": "CAM-64"
     },
     {
@@ -491,25 +491,25 @@
         "CAM-62",
         "CAM-63"
       ],
-      "text_ms": 1.86,
+      "text_ms": 5.02,
       "vector": [
         "CAM-63",
         "CAM-61",
         "CAM-62"
       ],
-      "vector_ms": 8.84,
+      "vector_ms": 13.65,
       "rrf": [
         "CAM-61",
         "CAM-63",
         "CAM-62"
       ],
-      "rrf_ms": 14.44,
+      "rrf_ms": 15.91,
       "hybrid": [
         "CAM-61",
         "CAM-63",
         "CAM-62"
       ],
-      "hybrid_ms": 10.8,
+      "hybrid_ms": 12.84,
       "decision": "CAM-61"
     },
     {
@@ -517,25 +517,25 @@
       "query": "Seitlich wird der Strichcode auf dem Aufkleber nicht erkannt.",
       "expected": "CAM-64",
       "text": [],
-      "text_ms": 1.18,
+      "text_ms": 3.1,
       "vector": [
         "CAM-64",
         "CAM-61",
         "CAM-63"
       ],
-      "vector_ms": 10.08,
+      "vector_ms": 10.29,
       "rrf": [
         "CAM-64",
         "CAM-61",
         "CAM-63"
       ],
-      "rrf_ms": 13.15,
+      "rrf_ms": 16.44,
       "hybrid": [
         "CAM-64",
         "CAM-61",
         "CAM-63"
       ],
-      "hybrid_ms": 47.44,
+      "hybrid_ms": 17.83,
       "decision": null
     },
     {
@@ -547,25 +547,25 @@
         "NET-22",
         "OPT-11"
       ],
-      "text_ms": 2.04,
+      "text_ms": 1.97,
       "vector": [
         "OPT-11",
         "NET-22",
         "NET-21"
       ],
-      "vector_ms": 9.92,
+      "vector_ms": 18.67,
       "rrf": [
         "OPT-11",
         "NET-21",
         "NET-22"
       ],
-      "rrf_ms": 10.75,
+      "rrf_ms": 36.98,
       "hybrid": [
         "OPT-11",
         "NET-21",
         "NET-22"
       ],
-      "hybrid_ms": 11.49,
+      "hybrid_ms": 21.96,
       "decision": "OPT-11"
     },
     {
@@ -575,25 +575,25 @@
       "text": [
         "OPT-12"
       ],
-      "text_ms": 1.87,
+      "text_ms": 3.83,
       "vector": [
         "OPT-12",
         "OPT-13",
         "NET-22"
       ],
-      "vector_ms": 8.77,
+      "vector_ms": 18.48,
       "rrf": [
         "OPT-12",
         "OPT-13",
         "NET-22"
       ],
-      "rrf_ms": 15.26,
+      "rrf_ms": 15.41,
       "hybrid": [
         "OPT-12",
         "OPT-13",
         "NET-22"
       ],
-      "hybrid_ms": 10.52,
+      "hybrid_ms": 19.06,
       "decision": "OPT-12"
     },
     {
@@ -601,25 +601,25 @@
       "query": "Meine Wohnung hat kein Internet mehr.",
       "expected": null,
       "text": [],
-      "text_ms": 3.21,
+      "text_ms": 3.36,
       "vector": [
         "CAM-63",
         "CAM-61",
         "CAM-62"
       ],
-      "vector_ms": 8.4,
+      "vector_ms": 26.76,
       "rrf": [
         "CAM-63",
         "CAM-61",
         "CAM-62"
       ],
-      "rrf_ms": 11.16,
+      "rrf_ms": 27.36,
       "hybrid": [
         "CAM-63",
         "CAM-61",
         "CAM-62"
       ],
-      "hybrid_ms": 10.01,
+      "hybrid_ms": 34.66,
       "decision": null
     },
     {
@@ -627,25 +627,25 @@
       "query": "Wer ist für die Schicht am Freitag eingeteilt?",
       "expected": null,
       "text": [],
-      "text_ms": 1.69,
+      "text_ms": 3.9,
       "vector": [
-        "QA-41",
         "ID-32",
-        "QA-42"
+        "QA-41",
+        "QA-43"
       ],
-      "vector_ms": 11.95,
+      "vector_ms": 14.28,
       "rrf": [
-        "QA-41",
         "ID-32",
-        "QA-42"
+        "QA-41",
+        "QA-43"
       ],
-      "rrf_ms": 11.79,
+      "rrf_ms": 16.82,
       "hybrid": [
-        "QA-41",
         "ID-32",
-        "QA-42"
+        "QA-41",
+        "QA-43"
       ],
-      "hybrid_ms": 17.76,
+      "hybrid_ms": 17.38,
       "decision": null
     },
     {
@@ -657,25 +657,25 @@
         "SYS-54",
         "NET-22"
       ],
-      "text_ms": 6.67,
+      "text_ms": 2.21,
       "vector": [
         "SYS-53",
         "NET-22",
         "SYS-54"
       ],
-      "vector_ms": 23.88,
+      "vector_ms": 10.14,
       "rrf": [
         "SYS-53",
         "NET-22",
         "SYS-54"
       ],
-      "rrf_ms": 19.7,
+      "rrf_ms": 64.66,
       "hybrid": [
         "SYS-53",
         "NET-22",
         "SYS-54"
       ],
-      "hybrid_ms": 25.07,
+      "hybrid_ms": 41.83,
       "decision": "SYS-53"
     },
     {
@@ -683,25 +683,25 @@
       "query": "Ich möchte eine Schulung zur Kameratechnik buchen.",
       "expected": null,
       "text": [],
-      "text_ms": 2.17,
+      "text_ms": 1.33,
       "vector": [
         "CAM-63",
         "CAM-61",
         "CAM-62"
       ],
-      "vector_ms": 21.3,
+      "vector_ms": 13.19,
       "rrf": [
         "CAM-63",
         "CAM-61",
         "CAM-62"
       ],
-      "rrf_ms": 15.43,
+      "rrf_ms": 16.45,
       "hybrid": [
         "CAM-63",
         "CAM-61",
         "CAM-62"
       ],
-      "hybrid_ms": 13.55,
+      "hybrid_ms": 37.35,
       "decision": null
     }
   ]

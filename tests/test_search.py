@@ -3,7 +3,7 @@ import pytest
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from werkdialog.db import engine
+from werkdialog.db import Article, engine
 from werkdialog.evaluation import distance, evaluate_search
 from werkdialog.retrieval import encoder, entries, retrieve, rrf, seed, supported, tokens
 
@@ -56,3 +56,21 @@ def test_german_development_set_regression():
     assert data["hybrid"]["first"] >= 23
     assert data["hybrid_after_gate"]["correct"] >= 23
     assert data["hybrid_after_gate"]["abstained"] == 6
+
+
+def test_reindex_repairs_stale_vectors_without_changing_revision():
+    doc = entries()[0]
+    with Session(engine()) as db, db.begin():
+        stored = db.get(Article, doc.code)
+        original = np.array(stored.embedding)
+        stored.embedding = [1.0] + [0.0] * 383
+    try:
+        seed()
+        with Session(engine()) as db:
+            assert db.get(Article, doc.code).embedding[0] == 1.0
+    finally:
+        seed(reindex=True)
+    with Session(engine()) as db:
+        repaired = db.get(Article, doc.code)
+        assert np.allclose(repaired.embedding, original, atol=1e-5)
+        assert repaired.revision == doc.revision

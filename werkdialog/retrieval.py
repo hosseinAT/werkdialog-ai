@@ -1,5 +1,6 @@
 """Rank fusion over two independent PostgreSQL candidate lists."""
 
+import argparse
 import json
 import re
 from collections import Counter
@@ -88,13 +89,15 @@ def entries() -> list[Entry]:
     return docs
 
 
-def seed() -> int:
+def seed(*, reindex: bool = False) -> int:
     docs = entries()
     with Session(engine()) as db, db.begin():
         for doc in docs:
             old = db.get(Article, doc.code)
             if old:
                 if Entry.model_validate(old) == doc:
+                    if reindex:
+                        old.embedding = encoder().encode(f"{doc.title}. {doc.terms}")
                     continue
                 if old.station != doc.station or old.revision >= doc.revision:
                     raise ValueError("Increment revision before changing an existing document")
@@ -180,4 +183,8 @@ def supported(hits: list[Hit]) -> bool:
 
 
 if __name__ == "__main__":
-    print(seed(), "articles available")
+    parser = argparse.ArgumentParser(description="Index the two local station manuals")
+    parser.add_argument(
+        "--reindex", action="store_true", help="Recompute embeddings even for unchanged articles"
+    )
+    print(seed(reindex=parser.parse_args().reindex), "articles available")

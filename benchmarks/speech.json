@@ -10,7 +10,7 @@
       "yes",
       null
     ],
-    "median_asr_ms": 1250.5
+    "median_asr_ms": 1464.5
   },
   "examples": [
     {
@@ -20,8 +20,8 @@
       "edits": 0,
       "expected": "OPT-12",
       "decision": "OPT-12",
-      "tts_ms": 128,
-      "asr_ms": 2606,
+      "tts_ms": 204,
+      "asr_ms": 1371,
       "audio_ms": 1968
     },
     {
@@ -31,8 +31,8 @@
       "edits": 0,
       "expected": "OPT-12",
       "decision": "OPT-12",
-      "tts_ms": 146,
-      "asr_ms": 1438,
+      "tts_ms": 133,
+      "asr_ms": 838,
       "audio_ms": 1904
     },
     {
@@ -42,8 +42,8 @@
       "edits": 2,
       "expected": "OPT-11",
       "decision": "OPT-11",
-      "tts_ms": 158,
-      "asr_ms": 1530,
+      "tts_ms": 151,
+      "asr_ms": 1186,
       "audio_ms": 2368
     },
     {
@@ -53,8 +53,8 @@
       "edits": 3,
       "expected": "ID-31",
       "decision": "ID-31",
-      "tts_ms": 193,
-      "asr_ms": 1619,
+      "tts_ms": 163,
+      "asr_ms": 2106,
       "audio_ms": 2240
     },
     {
@@ -64,8 +64,8 @@
       "edits": 0,
       "expected": "NET-21",
       "decision": "NET-21",
-      "tts_ms": 146,
-      "asr_ms": 707,
+      "tts_ms": 280,
+      "asr_ms": 1755,
       "audio_ms": 1776
     },
     {
@@ -75,8 +75,8 @@
       "edits": 0,
       "expected": "SYS-51",
       "decision": "SYS-51",
-      "tts_ms": 513,
-      "asr_ms": 1037,
+      "tts_ms": 103,
+      "asr_ms": 1690,
       "audio_ms": 1552
     },
     {
@@ -86,8 +86,8 @@
       "edits": 1,
       "expected": "OPT-11",
       "decision": "OPT-12",
-      "tts_ms": 126,
-      "asr_ms": 751,
+      "tts_ms": 176,
+      "asr_ms": 694,
       "audio_ms": 1952
     },
     {
@@ -97,8 +97,8 @@
       "edits": 1,
       "expected": "SYS-54",
       "decision": "SYS-54",
-      "tts_ms": 132,
-      "asr_ms": 817,
+      "tts_ms": 130,
+      "asr_ms": 1558,
       "audio_ms": 1952
     },
     {
@@ -108,8 +108,8 @@
       "edits": 2,
       "expected": "SYS-53",
       "decision": "SYS-54",
-      "tts_ms": 171,
-      "asr_ms": 809,
+      "tts_ms": 127,
+      "asr_ms": 1201,
       "audio_ms": 1616
     },
     {
@@ -119,8 +119,8 @@
       "edits": 0,
       "expected": "OPT-13",
       "decision": "OPT-13",
-      "tts_ms": 108,
-      "asr_ms": 1236,
+      "tts_ms": 178,
+      "asr_ms": 2372,
       "audio_ms": 1568
     },
     {
@@ -130,8 +130,8 @@
       "edits": 0,
       "expected": "yes",
       "decision": "yes",
-      "tts_ms": 140,
-      "asr_ms": 1563,
+      "tts_ms": 298,
+      "asr_ms": 2106,
       "audio_ms": 1984
     },
     {
@@ -141,8 +141,8 @@
       "edits": 1,
       "expected": "no",
       "decision": null,
-      "tts_ms": 133,
-      "asr_ms": 1265,
+      "tts_ms": 93,
+      "asr_ms": 1187,
       "audio_ms": 1184
     }
   ]
