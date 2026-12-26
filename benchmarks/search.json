@@ -1,0 +1,696 @@
+{
+  "results": {
+    "text": {
+      "questions": 24,
+      "first": 22,
+      "top3": 24,
+      "median_ms": 2.14
+    },
+    "vector": {
+      "questions": 24,
+      "first": 22,
+      "top3": 23,
+      "median_ms": 9.13
+    },
+    "hybrid": {
+      "questions": 24,
+      "first": 23,
+      "top3": 23,
+      "median_ms": 10.55
+    },
+    "hybrid_after_gate": {
+      "correct": 22,
+      "unknown": 6,
+      "abstained": 6
+    }
+  },
+  "examples": [
+    {
+      "station": "AOI-01",
+      "query": "Das Kamerabild ist völlig verschwommen",
+      "expected": "OPT-11",
+      "text": [
+        "OPT-11"
+      ],
+      "text_ms": 94.19,
+      "vector": [
+        "OPT-11",
+        "NET-22",
+        "SYS-54"
+      ],
+      "vector_ms": 17.57,
+      "hybrid": [
+        "OPT-11",
+        "NET-22",
+        "SYS-54"
+      ],
+      "hybrid_ms": 13.73,
+      "decision": "OPT-11"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Die Konturen sind nicht mehr scharf",
+      "expected": "OPT-11",
+      "text": [
+        "OPT-11"
+      ],
+      "text_ms": 3.03,
+      "vector": [
+        "OPT-11",
+        "SYS-54",
+        "QA-42"
+      ],
+      "vector_ms": 11.48,
+      "hybrid": [
+        "OPT-11",
+        "SYS-54",
+        "QA-42"
+      ],
+      "hybrid_ms": 19.71,
+      "decision": "OPT-11"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Die Beleuchtung ist ausgefallen",
+      "expected": "OPT-12",
+      "text": [
+        "OPT-12"
+      ],
+      "text_ms": 2.23,
+      "vector": [
+        "OPT-12",
+        "OPT-13",
+        "NET-22"
+      ],
+      "vector_ms": 16.56,
+      "hybrid": [
+        "OPT-12",
+        "OPT-13",
+        "NET-22"
+      ],
+      "hybrid_ms": 15.51,
+      "decision": "OPT-12"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Ich sehe nur ein dunkles Bild",
+      "expected": "OPT-12",
+      "text": [
+        "SYS-54",
+        "OPT-11",
+        "OPT-12"
+      ],
+      "text_ms": 2.17,
+      "vector": [
+        "OPT-12",
+        "OPT-11",
+        "SYS-54"
+      ],
+      "vector_ms": 9.12,
+      "hybrid": [
+        "OPT-12",
+        "SYS-54",
+        "OPT-11"
+      ],
+      "hybrid_ms": 20.92,
+      "decision": "OPT-12"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Auf der Oberfläche blendet ein heller Fleck",
+      "expected": "OPT-13",
+      "text": [
+        "OPT-13"
+      ],
+      "text_ms": 3.12,
+      "vector": [
+        "OPT-13",
+        "OPT-12",
+        "SYS-54"
+      ],
+      "vector_ms": 14.91,
+      "hybrid": [
+        "OPT-13",
+        "OPT-12",
+        "SYS-54"
+      ],
+      "hybrid_ms": 15.19,
+      "decision": "OPT-13"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Die Kamera ist offline",
+      "expected": "NET-21",
+      "text": [
+        "NET-21",
+        "NET-22",
+        "OPT-11"
+      ],
+      "text_ms": 1.94,
+      "vector": [
+        "NET-21",
+        "OPT-11",
+        "NET-22"
+      ],
+      "vector_ms": 10.86,
+      "hybrid": [
+        "NET-21",
+        "OPT-11",
+        "NET-22"
+      ],
+      "hybrid_ms": 13.78,
+      "decision": "NET-21"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Die Netzwerkverbindung zur Kamera bricht ab",
+      "expected": "NET-21",
+      "text": [
+        "NET-21",
+        "NET-22",
+        "OPT-11"
+      ],
+      "text_ms": 2.99,
+      "vector": [
+        "NET-21",
+        "OPT-11",
+        "NET-22"
+      ],
+      "vector_ms": 12.31,
+      "hybrid": [
+        "NET-21",
+        "OPT-11",
+        "NET-22"
+      ],
+      "hybrid_ms": 10.24,
+      "decision": "NET-21"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Es kommt kein Trigger von der Lichtschranke",
+      "expected": "NET-22",
+      "text": [
+        "NET-22"
+      ],
+      "text_ms": 2.47,
+      "vector": [
+        "NET-22",
+        "OPT-12",
+        "OPT-13"
+      ],
+      "vector_ms": 12.59,
+      "hybrid": [
+        "NET-22",
+        "OPT-12",
+        "OPT-13"
+      ],
+      "hybrid_ms": 11.64,
+      "decision": "NET-22"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Der Barcode kann nicht gelesen werden",
+      "expected": "ID-31",
+      "text": [
+        "ID-31"
+      ],
+      "text_ms": 3.73,
+      "vector": [
+        "ID-31",
+        "ID-32",
+        "NET-22"
+      ],
+      "vector_ms": 10.7,
+      "hybrid": [
+        "ID-31",
+        "ID-32",
+        "NET-22"
+      ],
+      "hybrid_ms": 11.79,
+      "decision": "ID-31"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Die OCR vertauscht Ziffern",
+      "expected": "ID-32",
+      "text": [
+        "ID-32"
+      ],
+      "text_ms": 2.52,
+      "vector": [
+        "ID-32",
+        "ID-31",
+        "QA-42"
+      ],
+      "vector_ms": 11.53,
+      "hybrid": [
+        "ID-32",
+        "ID-31",
+        "QA-42"
+      ],
+      "hybrid_ms": 13.94,
+      "decision": "ID-32"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Buchstaben im Text sind falsch",
+      "expected": "ID-32",
+      "text": [
+        "ID-32",
+        "QA-41",
+        "QA-43"
+      ],
+      "text_ms": 2.63,
+      "vector": [
+        "ID-32",
+        "QA-41",
+        "QA-42"
+      ],
+      "vector_ms": 15.34,
+      "hybrid": [
+        "ID-32",
+        "QA-41",
+        "QA-43"
+      ],
+      "hybrid_ms": 14.29,
+      "decision": "ID-32"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Gute Teile landen im Ausschuss",
+      "expected": "QA-41",
+      "text": [
+        "QA-42",
+        "QA-41"
+      ],
+      "text_ms": 3.0,
+      "vector": [
+        "QA-41",
+        "QA-42",
+        "QA-43"
+      ],
+      "vector_ms": 9.98,
+      "hybrid": [
+        "QA-41",
+        "QA-42",
+        "QA-43"
+      ],
+      "hybrid_ms": 9.76,
+      "decision": "QA-41"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Die Prüfung hat einen Defekt übersehen",
+      "expected": "QA-42",
+      "text": [
+        "QA-42"
+      ],
+      "text_ms": 1.75,
+      "vector": [
+        "QA-42",
+        "QA-41",
+        "ID-32"
+      ],
+      "vector_ms": 8.36,
+      "hybrid": [
+        "QA-42",
+        "QA-41",
+        "ID-32"
+      ],
+      "hybrid_ms": 9.49,
+      "decision": "QA-42"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Ein Fehlerteil wurde durchgelassen",
+      "expected": "QA-42",
+      "text": [
+        "QA-42"
+      ],
+      "text_ms": 1.69,
+      "vector": [
+        "QA-42",
+        "QA-41",
+        "ID-32"
+      ],
+      "vector_ms": 7.94,
+      "hybrid": [
+        "QA-42",
+        "QA-41",
+        "ID-32"
+      ],
+      "hybrid_ms": 10.67,
+      "decision": "QA-42"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Die Messwerte driften seit der Kalibrierung",
+      "expected": "QA-43",
+      "text": [
+        "QA-43"
+      ],
+      "text_ms": 1.74,
+      "vector": [
+        "QA-43",
+        "SYS-52",
+        "OPT-12"
+      ],
+      "vector_ms": 9.14,
+      "hybrid": [
+        "QA-43",
+        "SYS-52",
+        "OPT-12"
+      ],
+      "hybrid_ms": 10.41,
+      "decision": "QA-43"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Speicherplatz auf der Festplatte fehlt",
+      "expected": "SYS-51",
+      "text": [
+        "SYS-51",
+        "SYS-53",
+        "SYS-54"
+      ],
+      "text_ms": 3.19,
+      "vector": [
+        "OPT-11",
+        "SYS-54",
+        "SYS-52"
+      ],
+      "vector_ms": 9.96,
+      "hybrid": [
+        "SYS-54",
+        "OPT-11",
+        "SYS-53"
+      ],
+      "hybrid_ms": 10.18,
+      "decision": "SYS-54"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Das Archiv ist voll",
+      "expected": "SYS-51",
+      "text": [
+        "SYS-51"
+      ],
+      "text_ms": 1.48,
+      "vector": [
+        "OPT-11",
+        "SYS-51",
+        "SYS-53"
+      ],
+      "vector_ms": 7.23,
+      "hybrid": [
+        "SYS-51",
+        "OPT-11",
+        "SYS-53"
+      ],
+      "hybrid_ms": 8.64,
+      "decision": null
+    },
+    {
+      "station": "AOI-01",
+      "query": "Die Auswertung benötigt zu viel Zeit",
+      "expected": "SYS-52",
+      "text": [
+        "SYS-52",
+        "ID-31",
+        "OPT-11"
+      ],
+      "text_ms": 2.08,
+      "vector": [
+        "SYS-52",
+        "QA-43",
+        "QA-42"
+      ],
+      "vector_ms": 8.64,
+      "hybrid": [
+        "SYS-52",
+        "OPT-11",
+        "ID-31"
+      ],
+      "hybrid_ms": 9.73,
+      "decision": "SYS-52"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Der Export vom Prüfbericht fehlt",
+      "expected": "SYS-53",
+      "text": [
+        "SYS-53",
+        "SYS-54",
+        "NET-22"
+      ],
+      "text_ms": 2.28,
+      "vector": [
+        "SYS-53",
+        "ID-32",
+        "QA-43"
+      ],
+      "vector_ms": 8.4,
+      "hybrid": [
+        "SYS-53",
+        "NET-22",
+        "SYS-54"
+      ],
+      "hybrid_ms": 11.83,
+      "decision": "SYS-53"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Das Werkstück ist am Rand abgeschnitten",
+      "expected": "SYS-54",
+      "text": [
+        "SYS-54"
+      ],
+      "text_ms": 1.87,
+      "vector": [
+        "SYS-54",
+        "QA-42",
+        "OPT-11"
+      ],
+      "vector_ms": 8.0,
+      "hybrid": [
+        "SYS-54",
+        "QA-42",
+        "OPT-11"
+      ],
+      "hybrid_ms": 10.31,
+      "decision": "SYS-54"
+    },
+    {
+      "station": "AOI-02",
+      "query": "Die Kamera liefert unscharfe Bilder",
+      "expected": "CAM-61",
+      "text": [
+        "CAM-61",
+        "CAM-62",
+        "CAM-63"
+      ],
+      "text_ms": 2.11,
+      "vector": [
+        "CAM-61",
+        "CAM-62",
+        "CAM-63"
+      ],
+      "vector_ms": 8.41,
+      "hybrid": [
+        "CAM-61",
+        "CAM-62",
+        "CAM-63"
+      ],
+      "hybrid_ms": 16.83,
+      "decision": "CAM-61"
+    },
+    {
+      "station": "AOI-02",
+      "query": "Das Licht ist ausgefallen",
+      "expected": "CAM-62",
+      "text": [
+        "CAM-62"
+      ],
+      "text_ms": 2.42,
+      "vector": [
+        "CAM-62",
+        "CAM-61",
+        "CAM-63"
+      ],
+      "vector_ms": 7.3,
+      "hybrid": [
+        "CAM-62",
+        "CAM-61",
+        "CAM-63"
+      ],
+      "hybrid_ms": 8.21,
+      "decision": "CAM-62"
+    },
+    {
+      "station": "AOI-02",
+      "query": "Die Seitenkamera ist offline",
+      "expected": "CAM-63",
+      "text": [
+        "CAM-63",
+        "CAM-61",
+        "CAM-62"
+      ],
+      "text_ms": 1.53,
+      "vector": [
+        "CAM-63",
+        "CAM-61",
+        "CAM-62"
+      ],
+      "vector_ms": 6.99,
+      "hybrid": [
+        "CAM-63",
+        "CAM-61",
+        "CAM-62"
+      ],
+      "hybrid_ms": 8.49,
+      "decision": "CAM-63"
+    },
+    {
+      "station": "AOI-02",
+      "query": "Der Scanner kann den Code nicht lesen",
+      "expected": "CAM-64",
+      "text": [
+        "CAM-64"
+      ],
+      "text_ms": 1.77,
+      "vector": [
+        "CAM-64",
+        "CAM-61",
+        "CAM-63"
+      ],
+      "vector_ms": 7.07,
+      "hybrid": [
+        "CAM-64",
+        "CAM-61",
+        "CAM-63"
+      ],
+      "hybrid_ms": 15.98,
+      "decision": "CAM-64"
+    },
+    {
+      "station": "AOI-01",
+      "query": "Was kostet ein Zugticket?",
+      "expected": null,
+      "text": [],
+      "text_ms": 1.45,
+      "vector": [
+        "QA-43",
+        "SYS-51",
+        "QA-42"
+      ],
+      "vector_ms": 8.94,
+      "hybrid": [
+        "QA-43",
+        "SYS-51",
+        "QA-42"
+      ],
+      "hybrid_ms": 11.97,
+      "decision": null
+    },
+    {
+      "station": "AOI-01",
+      "query": "Wie wird das Wetter morgen?",
+      "expected": null,
+      "text": [],
+      "text_ms": 2.0,
+      "vector": [
+        "OPT-12",
+        "SYS-51",
+        "SYS-54"
+      ],
+      "vector_ms": 9.07,
+      "hybrid": [
+        "OPT-12",
+        "SYS-51",
+        "SYS-54"
+      ],
+      "hybrid_ms": 9.77,
+      "decision": null
+    },
+    {
+      "station": "AOI-01",
+      "query": "Wer hat das Fußballspiel gewonnen?",
+      "expected": null,
+      "text": [],
+      "text_ms": 2.19,
+      "vector": [
+        "QA-41",
+        "ID-32",
+        "SYS-51"
+      ],
+      "vector_ms": 8.33,
+      "hybrid": [
+        "QA-41",
+        "ID-32",
+        "SYS-51"
+      ],
+      "hybrid_ms": 10.44,
+      "decision": null
+    },
+    {
+      "station": "AOI-02",
+      "query": "Ist die Kantine schon geöffnet?",
+      "expected": null,
+      "text": [],
+      "text_ms": 1.75,
+      "vector": [
+        "CAM-62",
+        "CAM-61",
+        "CAM-63"
+      ],
+      "vector_ms": 33.94,
+      "hybrid": [
+        "CAM-62",
+        "CAM-61",
+        "CAM-63"
+      ],
+      "hybrid_ms": 9.1,
+      "decision": null
+    },
+    {
+      "station": "AOI-02",
+      "query": "Wie spät ist es gerade?",
+      "expected": null,
+      "text": [],
+      "text_ms": 1.56,
+      "vector": [
+        "CAM-62",
+        "CAM-61",
+        "CAM-64"
+      ],
+      "vector_ms": 11.36,
+      "hybrid": [
+        "CAM-62",
+        "CAM-61",
+        "CAM-64"
+      ],
+      "hybrid_ms": 9.19,
+      "decision": null
+    },
+    {
+      "station": "AOI-01",
+      "query": "Ich möchte einen Kaffee",
+      "expected": null,
+      "text": [],
+      "text_ms": 1.67,
+      "vector": [
+        "OPT-12",
+        "SYS-51",
+        "SYS-54"
+      ],
+      "vector_ms": 7.69,
+      "hybrid": [
+        "OPT-12",
+        "SYS-51",
+        "SYS-54"
+      ],
+      "hybrid_ms": 9.01,
+      "decision": null
+    }
+  ]
+}

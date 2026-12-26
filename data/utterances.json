@@ -1,0 +1,14 @@
+[
+ ["Die Beleuchtung ist ausgefallen.","OPT-12"],
+ ["Das Bild ist zu dunkel.","OPT-12"],
+ ["Die Kamera liefert unscharfe Bilder.","OPT-11"],
+ ["Der Scanner kann den Code nicht lesen.","ID-31"],
+ ["Die Kamera ist offline.","NET-21"],
+ ["Der Speicher ist voll.","SYS-51"],
+ ["Das Bild ist unscharf.","OPT-11"],
+ ["Das Werkstück fehlt im Bild.","SYS-54"],
+ ["Der Prüfbericht fehlt.","SYS-53"],
+ ["Das Bild ist zu hell.","OPT-13"],
+ ["Ja, bitte.","yes"],
+ ["Nein, danke.","no"]
+]

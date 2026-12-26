@@ -1,6 +1,7 @@
 """LiveKit Agents plugins backed by the same offline models as the web service."""
 
 import asyncio
+import logging
 from typing import Any
 from uuid import uuid4
 
@@ -24,6 +25,7 @@ class WhisperSTT(stt.STT):
         if frame.num_channels > 1:
             data = data.reshape((-1, frame.num_channels)).mean(axis=1)
         text = await asyncio.to_thread(self.models.recognize, resample(data, frame.sample_rate, RATE))
+        logging.info("asr samples=%d rate=%d characters=%d", len(data), frame.sample_rate, len(text))
         return stt.SpeechEvent(
             type=stt.SpeechEventType.FINAL_TRANSCRIPT,
             request_id=uuid4().hex,

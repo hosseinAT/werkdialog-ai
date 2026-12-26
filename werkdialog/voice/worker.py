@@ -50,9 +50,14 @@ async def serve(ctx: agents.JobContext) -> None:
         ctx.wait_for_participant(kind=rtc.ParticipantKind.PARTICIPANT_KIND_SIP), timeout=25
     )
     models = await asyncio.to_thread(speech)
-    vad = await asyncio.to_thread(silero.VAD.load, min_silence_duration=0.55)
+    vad = await asyncio.to_thread(
+        silero.VAD.load,
+        min_silence_duration=0.5,
+        activation_threshold=0.32,
+        prefix_padding_duration=0.4,
+    )
     session = agents.AgentSession(
-        vad=vad, stt=WhisperSTT(models), tts=PiperTTS(models), turn_detection="vad"
+        vad=vad, stt=WhisperSTT(models), tts=PiperTTS(models), turn_handling={"turn_detection": "vad"}
     )
     first = await asyncio.to_thread(begin, "AOI-01", "sip")
     await session.start(

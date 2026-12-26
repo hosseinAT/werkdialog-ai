@@ -142,8 +142,8 @@ class LabPhone:
         initial = self.loud
         start = time.monotonic()
         self.pending.extend(clip)
-        while time.monotonic() - start < 45:
-            if self.loud - initial > 15 and not self.pending and time.monotonic() - self.last > 1.3:
+        while time.monotonic() - start < 30:
+            if self.loud - initial > 15 and not self.pending and time.monotonic() - self.last > 2.0:
                 print("Voiced reply received", self.loud - initial, flush=True)
                 return self.loud - initial
             time.sleep(0.05)
@@ -168,7 +168,7 @@ def utterance(text: str) -> bytes:
 
 def run():
     problem = utterance("Die Beleuchtung ist ausgefallen.")
-    consent = utterance("Ja, bitte.")
+    consent = utterance("Ja bitte das Ticket erstellen.")
     with Session(engine()) as db:
         before = set(db.scalars(select(Call.id).where(Call.channel == "sip")))
     phone = LabPhone()

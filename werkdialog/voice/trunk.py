@@ -45,7 +45,7 @@ async def provision() -> None:
             )
         rules = await client.sip.list_sip_dispatch_rule(api.ListSIPDispatchRuleRequest())
         if not any(r.name == LABEL and list(r.trunk_ids) == [trunk.sip_trunk_id] for r in rules.items):
-            await client.sip.create_sip_dispatch_rule(provisioning(trunk.sip_trunk_id))
+            await client.sip.create_dispatch_rule(provisioning(trunk.sip_trunk_id))
 
 
 if __name__ == "__main__":

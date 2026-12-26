@@ -10,7 +10,7 @@ requires-python = ">=3.12,<3.13"
 dependencies = [
   "fastapi==0.168.5", "uvicorn==0.58.0", "pydantic==2.14.4",
   "SQLAlchemy==2.1.10", "alembic==1.20.1", "psycopg[binary]==3.3.11", "pgvector==0.5.1",
-  "Pillow==13.0.0", "numpy==2.5.5", "onnxruntime==1.32.0",
+  "Pillow==13.0.0", "numpy==2.5.5", "onnxruntime==1.22.1",
   "tokenizers==0.23.3", "scipy==1.18.1", "faster-whisper==1.2.1", "piper-tts==1.9.2",
   "livekit-agents==1.9.0", "livekit-plugins-silero==1.9.0", "livekit-api==1.2.3",
 ]

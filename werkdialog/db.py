@@ -3,6 +3,7 @@
 import os
 from datetime import datetime
 from functools import lru_cache
+from typing import Literal
 from uuid import UUID, uuid4
 
 from pgvector.sqlalchemy import Vector
@@ -30,7 +31,7 @@ class Base(DeclarativeBase):
 class Article(Base):
     __tablename__ = "article"
     code: Mapped[str] = mapped_column(String(12), primary_key=True)
-    station: Mapped[str] = mapped_column(String(12), index=True)
+    station: Mapped[Literal["AOI-01", "AOI-02"]] = mapped_column(String(12), index=True)
     title: Mapped[str] = mapped_column(String(128))
     terms: Mapped[str] = mapped_column(Text)
     response: Mapped[str] = mapped_column(Text)
@@ -57,7 +58,7 @@ class Article(Base):
 class Call(Base):
     __tablename__ = "inquiry"
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
-    station: Mapped[str] = mapped_column(String(12))
+    station: Mapped[Literal["AOI-01", "AOI-02"]] = mapped_column(String(12))
     channel: Mapped[str] = mapped_column(String(12))
     phase: Mapped[str] = mapped_column(String(16), default="listening")
     version: Mapped[int] = mapped_column(default=0)
@@ -91,7 +92,7 @@ class Ticket(Base):
     __tablename__ = "ticket"
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
     call_id: Mapped[UUID] = mapped_column(ForeignKey("inquiry.id", ondelete="CASCADE"), unique=True)
-    station: Mapped[str] = mapped_column(String(12))
+    station: Mapped[Literal["AOI-01", "AOI-02"]] = mapped_column(String(12))
     title: Mapped[str] = mapped_column(String(128))
     team: Mapped[str] = mapped_column(String(32))
     article: Mapped[str] = mapped_column(ForeignKey("article.code"))

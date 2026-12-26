@@ -195,7 +195,7 @@ def decide(db: Session, call: Call, text: str) -> tuple[str, Reply]:
     call.revision = selected.revision
     return "proposed", reply(
         call,
-        f"{selected.title}. Soll ich dafür ein Ticket anlegen? Antworten Sie mit Ja bitte oder Nein danke.",
+        f"{selected.title}. Soll ich dafür ein Ticket anlegen? Sagen Sie Ja bitte das Ticket erstellen oder Nein danke.",
         selected,
     )
 

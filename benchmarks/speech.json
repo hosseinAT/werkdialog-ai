@@ -1,0 +1,148 @@
+{
+  "results": {
+    "codec": "PCMU/8000",
+    "utterances": 12,
+    "word_error_rate": 0.1,
+    "service_cases": 10,
+    "correct_article": 8,
+    "confirmations": [
+      "yes",
+      "no"
+    ],
+    "median_asr_ms": 1009.5
+  },
+  "examples": [
+    {
+      "input": "Die Beleuchtung ist ausgefallen.",
+      "recognized": "Die Beleuchtung ist ausgefallen.",
+      "words": 4,
+      "edits": 0,
+      "expected": "OPT-12",
+      "decision": "OPT-12",
+      "tts_ms": 172,
+      "asr_ms": 1506,
+      "audio_ms": 1984
+    },
+    {
+      "input": "Das Bild ist zu dunkel.",
+      "recognized": "Das Bild ist zu dunkel.",
+      "words": 5,
+      "edits": 0,
+      "expected": "OPT-12",
+      "decision": "OPT-12",
+      "tts_ms": 161,
+      "asr_ms": 1479,
+      "audio_ms": 1808
+    },
+    {
+      "input": "Die Kamera liefert unscharfe Bilder.",
+      "recognized": "Die Kamera liefert unschafe Bilder.",
+      "words": 5,
+      "edits": 1,
+      "expected": "OPT-11",
+      "decision": "OPT-11",
+      "tts_ms": 255,
+      "asr_ms": 898,
+      "audio_ms": 2384
+    },
+    {
+      "input": "Der Scanner kann den Code nicht lesen.",
+      "recognized": "Das Kanner kann den Kot nicht lesen.",
+      "words": 7,
+      "edits": 3,
+      "expected": "ID-31",
+      "decision": "ID-31",
+      "tts_ms": 161,
+      "asr_ms": 1119,
+      "audio_ms": 2304
+    },
+    {
+      "input": "Die Kamera ist offline.",
+      "recognized": "Die Kamera ist offline.",
+      "words": 4,
+      "edits": 0,
+      "expected": "NET-21",
+      "decision": "NET-21",
+      "tts_ms": 134,
+      "asr_ms": 1083,
+      "audio_ms": 1856
+    },
+    {
+      "input": "Der Speicher ist voll.",
+      "recognized": "Der Speicher ist voll.",
+      "words": 4,
+      "edits": 0,
+      "expected": "SYS-51",
+      "decision": null,
+      "tts_ms": 124,
+      "asr_ms": 630,
+      "audio_ms": 1568
+    },
+    {
+      "input": "Das Bild ist unscharf.",
+      "recognized": "Das Bild ist unscharf.",
+      "words": 4,
+      "edits": 0,
+      "expected": "OPT-11",
+      "decision": "OPT-11",
+      "tts_ms": 145,
+      "asr_ms": 1471,
+      "audio_ms": 1952
+    },
+    {
+      "input": "Das Werkstück fehlt im Bild.",
+      "recognized": "das Werkstück fehlt im Bild.",
+      "words": 5,
+      "edits": 0,
+      "expected": "SYS-54",
+      "decision": "SYS-54",
+      "tts_ms": 178,
+      "asr_ms": 936,
+      "audio_ms": 1936
+    },
+    {
+      "input": "Der Prüfbericht fehlt.",
+      "recognized": "Der Prüfterecht fehlt.",
+      "words": 3,
+      "edits": 1,
+      "expected": "SYS-53",
+      "decision": "SYS-53",
+      "tts_ms": 109,
+      "asr_ms": 1254,
+      "audio_ms": 1696
+    },
+    {
+      "input": "Das Bild ist zu hell.",
+      "recognized": "Das Bild ist zu hell.",
+      "words": 5,
+      "edits": 0,
+      "expected": "OPT-13",
+      "decision": "OPT-12",
+      "tts_ms": 112,
+      "asr_ms": 728,
+      "audio_ms": 1584
+    },
+    {
+      "input": "Ja, bitte.",
+      "recognized": "Ja, bitte.",
+      "words": 2,
+      "edits": 0,
+      "expected": "yes",
+      "decision": "yes",
+      "tts_ms": 92,
+      "asr_ms": 731,
+      "audio_ms": 1072
+    },
+    {
+      "input": "Nein, danke.",
+      "recognized": "Nein, danke.",
+      "words": 2,
+      "edits": 0,
+      "expected": "no",
+      "decision": "no",
+      "tts_ms": 80,
+      "asr_ms": 743,
+      "audio_ms": 1200
+    }
+  ]
+}
