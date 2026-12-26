@@ -49,3 +49,42 @@ jobs:
           python -m werkdialog.retrieval
       - name: Exercise a real local SIP and RTP call
         run: bash scripts/sip_lab.sh
+      - name: Static checks and data contracts
+        run: |
+          ruff format --check .
+          ruff check .
+          mypy werkdialog
+          python -m werkdialog openapi | diff -u docs/openapi.json -
+      - name: Python tests with real database, OCR and audio models
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng
+          python -m pytest -q --cov=werkdialog --cov-report=term-missing --cov-fail-under=80
+      - name: Browser, microphone, search and tickets
+        run: |
+          python -m playwright install --with-deps --only-shell chromium
+          python scripts/browser_check.py
+  container:
+    name: Docker Compose and C# station
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - name: Verify the .NET client and Docker image end to end
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet build clients/StationDesk -c Release
+          export WD_DB_PASSWORD=$(openssl rand -hex 24)
+          echo "::add-mask::$WD_DB_PASSWORD"
+          trap 'docker compose down -v' EXIT
+          bash start.sh || { docker compose logs --tail=40 desk; exit 1; }
+          python3 scripts/compose_check.py
+          dotnet run --no-build -c Release --project clients/StationDesk -- --check

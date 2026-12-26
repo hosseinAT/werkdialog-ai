@@ -11,9 +11,7 @@ logdir="$(mktemp -d)"
 cleanup() {
   result=$?
   if [ "$result" != 0 ]; then
-    tail -n 50 "$logdir/worker.log" 2>/dev/null || true
-    docker logs --tail 20 "$name-sip" 2>&1 || true
-    docker logs --tail 20 "$name-rtc" 2>&1 || true
+    grep -E "service phase=|asr samples=|^Traceback|^  File |^.*Error:" "$logdir/worker.log" 2>/dev/null | tail -n 16 || true
   fi
   if [ -n "${worker:-}" ]; then kill "$worker" 2>/dev/null || true; fi
   for role in sip rtc redis; do docker rm -f "$name-$role" >/dev/null 2>&1 || true; done

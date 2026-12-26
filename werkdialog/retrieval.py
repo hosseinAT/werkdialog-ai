@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
@@ -16,7 +17,7 @@ from werkdialog.assets import EMBED
 from werkdialog.db import Article, engine
 
 type Station = Literal["AOI-01", "AOI-02"]
-type Mode = Literal["hybrid", "vector", "text"]
+type Mode = Literal["hybrid", "rrf", "vector", "text"]
 
 
 class Entry(BaseModel):
@@ -36,6 +37,7 @@ class Hit(BaseModel):
     rank_vector: int | None
     cosine: float
     fusion: float
+    specificity: float = 0.0
 
 
 class Encoder:
@@ -141,6 +143,14 @@ def retrieve(
         for i, (doc, dist) in enumerate(db.execute(stmt), 1):
             item = ranks.setdefault(doc.code, {"doc": doc})
             item.update(vector=i, cosine=float(1 - dist))
+    # A rare exact service term can resolve a conflict between dense and lexical ranks.
+    # Compute document frequency on this bounded, station-filtered candidate set.
+    query_terms = set(words)
+    matches = {
+        code: query_terms & set(tokens(entry["doc"].title + " " + entry["doc"].terms))
+        for code, entry in ranks.items()
+    }
+    freq = Counter(term for terms in matches.values() for term in terms)
     hits = [
         Hit(
             source=Entry.model_validate(d["doc"]),
@@ -148,18 +158,25 @@ def retrieve(
             rank_vector=d.get("vector"),
             cosine=round(d.get("cosine", 0.0), 5),
             fusion=rrf(d.get("text"), d.get("vector")),
+            specificity=sum(1 / freq[term] for term in sorted(matches[code]))
+            if mode == "hybrid"
+            else 0.0,
         )
-        for d in ranks.values()
+        for code, d in ranks.items()
     ]
-    return sorted(hits, key=lambda h: (-h.fusion, -h.cosine, h.source.code))[:limit]
+    return sorted(hits, key=lambda h: (-(h.fusion + 0.024 * h.specificity), -h.cosine, h.source.code))[
+        :limit
+    ]
 
 
 def supported(hits: list[Hit]) -> bool:
-    """Only raise a proposal with evidence in both indexes or strong semantic evidence."""
+    """Require a joint match, two discriminative terms or strong semantic similarity."""
     if not hits:
         return False
     top = hits[0]
-    return (top.rank_text is not None and top.cosine >= 0.30) or top.cosine >= 0.65
+    return (
+        top.rank_text is not None and (top.cosine >= 0.30 or top.specificity >= 1.8)
+    ) or top.cosine >= 0.65
 
 
 if __name__ == "__main__":

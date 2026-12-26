@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WerkDialog AI · Prüfservice</title>
+    <link rel="stylesheet" href="/ui/desk.css" />
+    <script defer src="/ui/desk.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 42 42" width="38" aria-hidden="true">
+          <rect width="42" height="42" rx="13" fill="#155c55" />
+          <path
+            d="M9 19v5m6-12v18m6-22v26m6-19v12m6-9v5"
+            fill="none"
+            stroke="#adf3d9"
+            stroke-width="3.3"
+            stroke-linecap="round"
+          /></svg
+        >WerkDialog <span>AI</span>
+      </div>
+      <nav aria-label="Hauptmenü">
+        <button data-page="desk" class="selected">Sprachassistent</button
+        ><button data-page="search">Wissenssuche</button
+        ><button data-page="tickets">Tickets</button
+        ><button data-page="results">Messwerte</button>
+      </nav>
+      <div class="connected" id="health">Verbinde …</div>
+    </header>
+    <main>
+      <div class="lead">
+        <div>
+          <div class="kicker">
+            PRÜFSERVICE &nbsp; / &nbsp; OPTISCHE INSPEKTION
+          </div>
+          <h1 id="pageTitle">Störung melden</h1>
+        </div>
+        <div class="tools" id="headTools">
+          <select id="station" aria-label="Station">
+            <option value="AOI-01">AOI-01 · Frontkamera</option>
+            <option value="AOI-02">AOI-02 · Seitenkamera</option></select
+          ><button id="restart">Neues Gespräch</button>
+        </div>
+      </div>
+      <p role="status" id="alert" hidden></p>
+      <section id="desk" class="columns">
+        <div>
+          <article class="voice">
+            <div class="topline">
+              <b><span id="liveDot"></span><span id="mode">Bereit</span></b
+              ><span>Lokal &nbsp; · &nbsp; DE</span>
+            </div>
+            <div class="wave" id="wave" aria-hidden="true"></div>
+            <div class="voiceButtons">
+              <button id="listen" class="mint">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.1"
+                  aria-hidden="true"
+                >
+                  <rect x="9" y="2" width="6" height="13" rx="3" />
+                  <path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v4" /></svg
+                ><span id="micText">Aufnahme starten</span></button
+              ><button id="hear">Antwort anhören</button>
+            </div>
+            <p id="voiceInfo">
+              Whisper · Spracherkennung &nbsp; / &nbsp; Piper · Sprachausgabe
+            </p>
+          </article>
+          <article class="dialog">
+            <div class="topline">
+              <h2>Gespräch</h2>
+              <span class="tag" id="phase">Start</span>
+            </div>
+            <div id="messages" role="log" aria-live="polite"></div>
+            <div class="tools" id="quick"></div>
+            <form id="send" class="tools">
+              <input
+                type="text"
+                id="text"
+                autocomplete="off"
+                maxlength="400"
+                placeholder="Störung beschreiben oder Sprachprobe laden …"
+                aria-label="Nachricht"
+                required
+              /><button class="primary">Senden</button>
+            </form>
+            <p class="hint" id="hint">
+              Sprachaufnahmen vor dem Senden prüfen. Ausschließlich synthetische
+              Angaben verwenden.
+            </p>
+          </article>
+        </div>
+        <aside>
+          <article>
+            <div class="topline">
+              <h2>Servicevorgang</h2>
+              <span class="tag" id="issueNo">Entwurf</span>
+            </div>
+            <ol id="stepper">
+              <li>
+                <b>Station auswählen</b>
+                <p id="place"></p>
+              </li>
+              <li>
+                <b>Störung erfassen</b>
+                <p id="describe">Per Sprache oder Text</p>
+              </li>
+              <li>
+                <b>Treffer prüfen</b>
+                <p id="source">Passende Quelle im Handbuch</p>
+              </li>
+              <li>
+                <b>Ticket bestätigen</b>
+                <p id="confirm">Erst nach ausdrücklicher Zustimmung</p>
+              </li>
+            </ol>
+            <div id="citation" hidden></div>
+          </article>
+          <article>
+            <div class="topline">
+              <h2>Typenschild lesen</h2>
+              <span class="muted">OCR</span>
+            </div>
+            <p>
+              Eine Stationsnummer aus einem Foto übernehmen oder die Erkennung
+              am Beispiel testen.
+            </p>
+            <div class="plate">
+              <img
+                id="label"
+                src="/v1/plates/2"
+                alt="Synthetisches Typenschild AOI-02"
+              /><span>Prüfplatz<br /><b>Seitenkamera</b></span>
+            </div>
+            <div class="tools">
+              <button id="scan">Beispiel lesen</button
+              ><button id="upload">Foto wählen</button
+              ><input
+                id="photo"
+                type="file"
+                accept="image/png,image/jpeg"
+                hidden
+              />
+            </div>
+            <div id="scanResult" aria-live="polite"></div>
+          </article>
+        </aside>
+      </section>
+      <section id="search" hidden>
+        <article>
+          <h2>Servicehandbuch</h2>
+          <p>
+            Die gewählte Station begrenzt beide Suchverfahren. So lassen sich
+            Trefferlisten vergleichen.
+          </p>
+          <form class="tools" id="find">
+            <input
+              id="question"
+              aria-label="Suchanfrage"
+              value="Das Bild ist unscharf"
+              required
+              minlength="2"
+              maxlength="240"
+            /><select aria-label="Suchverfahren" id="method">
+              <option value="hybrid">Hybrid mit Neusortierung</option>
+              <option value="rrf">Nur Rangfusion</option>
+              <option value="text">Volltextsuche</option>
+              <option value="vector">pgvector</option></select
+            ><button class="primary">Suchen</button>
+          </form>
+          <div id="hits" aria-live="polite"></div>
+        </article>
+      </section>
+      <section id="tickets" hidden>
+        <article>
+          <div class="topline">
+            <h2>Serviceaufträge</h2>
+            <button id="refresh">Aktualisieren</button>
+          </div>
+          <p>Die letzten 100 bestätigten Tickets aus Web und Telefonie.</p>
+          <div id="queue" class="scroll"></div>
+        </article>
+      </section>
+      <section id="results" hidden>
+        <article>
+          <h2>Vergleich der Suchverfahren</h2>
+          <p>
+            Gespeicherter Testlauf mit 24 fachlichen und sechs fachfremden
+            Fragen. Dieser Fragensatz wurde für die Entwicklung genutzt.
+          </p>
+          <div class="scroll" id="rankings"></div>
+          <p id="gateInfo"></p>
+        </article>
+        <article>
+          <h2>Spracherkennung über Telefoncodec</h2>
+          <label
+            >Gespeicherter Testlauf
+            <select id="asrReport">
+              <option value="speech">Whisper Base</option>
+              <option value="speech-small">Whisper Small</option>
+            </select>
+          </label>
+          <p id="speechStats"></p>
+          <div id="transcripts" class="scroll"></div>
+        </article>
+      </section>
+      <footer>
+        WerkDialog AI &nbsp; · &nbsp; Lokales Entwicklungssystem mit
+        synthetischen Daten &nbsp; · &nbsp; <a href="/openapi.json">OpenAPI</a>
+      </footer>
+    </main>
+  </body>
+</html>

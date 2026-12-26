@@ -4,22 +4,28 @@
       "questions": 24,
       "first": 22,
       "top3": 24,
-      "median_ms": 2.14
+      "median_ms": 3.37
     },
     "vector": {
       "questions": 24,
       "first": 22,
       "top3": 23,
-      "median_ms": 9.13
+      "median_ms": 11.52
     },
-    "hybrid": {
+    "rrf": {
       "questions": 24,
       "first": 23,
       "top3": 23,
-      "median_ms": 10.55
+      "median_ms": 14.19
+    },
+    "hybrid": {
+      "questions": 24,
+      "first": 24,
+      "top3": 24,
+      "median_ms": 13.94
     },
     "hybrid_after_gate": {
-      "correct": 22,
+      "correct": 24,
       "unknown": 6,
       "abstained": 6
     }
@@ -32,19 +38,25 @@
       "text": [
         "OPT-11"
       ],
-      "text_ms": 94.19,
+      "text_ms": 37.91,
       "vector": [
         "OPT-11",
         "NET-22",
         "SYS-54"
       ],
-      "vector_ms": 17.57,
+      "vector_ms": 15.45,
+      "rrf": [
+        "OPT-11",
+        "NET-22",
+        "SYS-54"
+      ],
+      "rrf_ms": 13.32,
       "hybrid": [
         "OPT-11",
         "NET-22",
         "SYS-54"
       ],
-      "hybrid_ms": 13.73,
+      "hybrid_ms": 13.38,
       "decision": "OPT-11"
     },
     {
@@ -54,19 +66,25 @@
       "text": [
         "OPT-11"
       ],
-      "text_ms": 3.03,
+      "text_ms": 4.13,
       "vector": [
         "OPT-11",
         "SYS-54",
         "QA-42"
       ],
-      "vector_ms": 11.48,
+      "vector_ms": 11.76,
+      "rrf": [
+        "OPT-11",
+        "SYS-54",
+        "QA-42"
+      ],
+      "rrf_ms": 14.37,
       "hybrid": [
         "OPT-11",
         "SYS-54",
         "QA-42"
       ],
-      "hybrid_ms": 19.71,
+      "hybrid_ms": 15.77,
       "decision": "OPT-11"
     },
     {
@@ -76,19 +94,25 @@
       "text": [
         "OPT-12"
       ],
-      "text_ms": 2.23,
+      "text_ms": 3.2,
       "vector": [
         "OPT-12",
         "OPT-13",
         "NET-22"
       ],
-      "vector_ms": 16.56,
+      "vector_ms": 11.37,
+      "rrf": [
+        "OPT-12",
+        "OPT-13",
+        "NET-22"
+      ],
+      "rrf_ms": 14.01,
       "hybrid": [
         "OPT-12",
         "OPT-13",
         "NET-22"
       ],
-      "hybrid_ms": 15.51,
+      "hybrid_ms": 12.12,
       "decision": "OPT-12"
     },
     {
@@ -100,19 +124,25 @@
         "OPT-11",
         "OPT-12"
       ],
-      "text_ms": 2.17,
+      "text_ms": 3.64,
       "vector": [
         "OPT-12",
         "OPT-11",
         "SYS-54"
       ],
-      "vector_ms": 9.12,
+      "vector_ms": 12.57,
+      "rrf": [
+        "OPT-12",
+        "SYS-54",
+        "OPT-11"
+      ],
+      "rrf_ms": 15.8,
       "hybrid": [
         "OPT-12",
         "SYS-54",
         "OPT-11"
       ],
-      "hybrid_ms": 20.92,
+      "hybrid_ms": 14.39,
       "decision": "OPT-12"
     },
     {
@@ -122,19 +152,25 @@
       "text": [
         "OPT-13"
       ],
-      "text_ms": 3.12,
+      "text_ms": 3.44,
       "vector": [
         "OPT-13",
         "OPT-12",
         "SYS-54"
       ],
-      "vector_ms": 14.91,
+      "vector_ms": 11.67,
+      "rrf": [
+        "OPT-13",
+        "OPT-12",
+        "SYS-54"
+      ],
+      "rrf_ms": 14.55,
       "hybrid": [
         "OPT-13",
         "OPT-12",
         "SYS-54"
       ],
-      "hybrid_ms": 15.19,
+      "hybrid_ms": 12.81,
       "decision": "OPT-13"
     },
     {
@@ -146,19 +182,25 @@
         "NET-22",
         "OPT-11"
       ],
-      "text_ms": 1.94,
+      "text_ms": 2.8,
       "vector": [
         "NET-21",
         "OPT-11",
         "NET-22"
       ],
-      "vector_ms": 10.86,
+      "vector_ms": 10.8,
+      "rrf": [
+        "NET-21",
+        "OPT-11",
+        "NET-22"
+      ],
+      "rrf_ms": 14.57,
       "hybrid": [
         "NET-21",
         "OPT-11",
         "NET-22"
       ],
-      "hybrid_ms": 13.78,
+      "hybrid_ms": 13.01,
       "decision": "NET-21"
     },
     {
@@ -170,19 +212,25 @@
         "NET-22",
         "OPT-11"
       ],
-      "text_ms": 2.99,
+      "text_ms": 3.4,
       "vector": [
         "NET-21",
         "OPT-11",
         "NET-22"
       ],
-      "vector_ms": 12.31,
+      "vector_ms": 9.44,
+      "rrf": [
+        "NET-21",
+        "OPT-11",
+        "NET-22"
+      ],
+      "rrf_ms": 12.49,
       "hybrid": [
         "NET-21",
         "OPT-11",
         "NET-22"
       ],
-      "hybrid_ms": 10.24,
+      "hybrid_ms": 12.23,
       "decision": "NET-21"
     },
     {
@@ -192,19 +240,25 @@
       "text": [
         "NET-22"
       ],
-      "text_ms": 2.47,
+      "text_ms": 3.27,
       "vector": [
         "NET-22",
         "OPT-12",
         "OPT-13"
       ],
-      "vector_ms": 12.59,
+      "vector_ms": 10.13,
+      "rrf": [
+        "NET-22",
+        "OPT-12",
+        "OPT-13"
+      ],
+      "rrf_ms": 11.03,
       "hybrid": [
         "NET-22",
         "OPT-12",
         "OPT-13"
       ],
-      "hybrid_ms": 11.64,
+      "hybrid_ms": 13.63,
       "decision": "NET-22"
     },
     {
@@ -214,19 +268,25 @@
       "text": [
         "ID-31"
       ],
-      "text_ms": 3.73,
+      "text_ms": 3.35,
       "vector": [
         "ID-31",
         "ID-32",
         "NET-22"
       ],
-      "vector_ms": 10.7,
+      "vector_ms": 10.13,
+      "rrf": [
+        "ID-31",
+        "ID-32",
+        "NET-22"
+      ],
+      "rrf_ms": 13.49,
       "hybrid": [
         "ID-31",
         "ID-32",
         "NET-22"
       ],
-      "hybrid_ms": 11.79,
+      "hybrid_ms": 13.01,
       "decision": "ID-31"
     },
     {
@@ -236,19 +296,25 @@
       "text": [
         "ID-32"
       ],
-      "text_ms": 2.52,
+      "text_ms": 3.55,
       "vector": [
         "ID-32",
         "ID-31",
         "QA-42"
       ],
-      "vector_ms": 11.53,
+      "vector_ms": 9.55,
+      "rrf": [
+        "ID-32",
+        "ID-31",
+        "QA-42"
+      ],
+      "rrf_ms": 11.47,
       "hybrid": [
         "ID-32",
         "ID-31",
         "QA-42"
       ],
-      "hybrid_ms": 13.94,
+      "hybrid_ms": 14.25,
       "decision": "ID-32"
     },
     {
@@ -260,19 +326,25 @@
         "QA-41",
         "QA-43"
       ],
-      "text_ms": 2.63,
+      "text_ms": 3.4,
       "vector": [
         "ID-32",
         "QA-41",
         "QA-42"
       ],
-      "vector_ms": 15.34,
+      "vector_ms": 9.4,
+      "rrf": [
+        "ID-32",
+        "QA-41",
+        "QA-43"
+      ],
+      "rrf_ms": 12.05,
       "hybrid": [
         "ID-32",
         "QA-41",
         "QA-43"
       ],
-      "hybrid_ms": 14.29,
+      "hybrid_ms": 12.34,
       "decision": "ID-32"
     },
     {
@@ -283,19 +355,25 @@
         "QA-42",
         "QA-41"
       ],
-      "text_ms": 3.0,
+      "text_ms": 3.38,
       "vector": [
         "QA-41",
         "QA-42",
         "QA-43"
       ],
-      "vector_ms": 9.98,
+      "vector_ms": 9.77,
+      "rrf": [
+        "QA-41",
+        "QA-42",
+        "QA-43"
+      ],
+      "rrf_ms": 14.53,
       "hybrid": [
         "QA-41",
         "QA-42",
         "QA-43"
       ],
-      "hybrid_ms": 9.76,
+      "hybrid_ms": 12.16,
       "decision": "QA-41"
     },
     {
@@ -305,19 +383,25 @@
       "text": [
         "QA-42"
       ],
-      "text_ms": 1.75,
+      "text_ms": 2.39,
       "vector": [
         "QA-42",
         "QA-41",
         "ID-32"
       ],
-      "vector_ms": 8.36,
+      "vector_ms": 9.61,
+      "rrf": [
+        "QA-42",
+        "QA-41",
+        "ID-32"
+      ],
+      "rrf_ms": 10.38,
       "hybrid": [
         "QA-42",
         "QA-41",
         "ID-32"
       ],
-      "hybrid_ms": 9.49,
+      "hybrid_ms": 13.63,
       "decision": "QA-42"
     },
     {
@@ -327,19 +411,25 @@
       "text": [
         "QA-42"
       ],
-      "text_ms": 1.69,
+      "text_ms": 2.89,
       "vector": [
         "QA-42",
         "QA-41",
         "ID-32"
       ],
-      "vector_ms": 7.94,
+      "vector_ms": 9.89,
+      "rrf": [
+        "QA-42",
+        "QA-41",
+        "ID-32"
+      ],
+      "rrf_ms": 11.17,
       "hybrid": [
         "QA-42",
         "QA-41",
         "ID-32"
       ],
-      "hybrid_ms": 10.67,
+      "hybrid_ms": 10.56,
       "decision": "QA-42"
     },
     {
@@ -349,19 +439,25 @@
       "text": [
         "QA-43"
       ],
-      "text_ms": 1.74,
+      "text_ms": 2.61,
       "vector": [
         "QA-43",
         "SYS-52",
         "OPT-12"
       ],
-      "vector_ms": 9.14,
+      "vector_ms": 13.5,
+      "rrf": [
+        "QA-43",
+        "SYS-52",
+        "OPT-12"
+      ],
+      "rrf_ms": 12.78,
       "hybrid": [
         "QA-43",
         "SYS-52",
         "OPT-12"
       ],
-      "hybrid_ms": 10.41,
+      "hybrid_ms": 12.87,
       "decision": "QA-43"
     },
     {
@@ -373,20 +469,26 @@
         "SYS-53",
         "SYS-54"
       ],
-      "text_ms": 3.19,
+      "text_ms": 3.8,
       "vector": [
         "OPT-11",
         "SYS-54",
         "SYS-52"
       ],
-      "vector_ms": 9.96,
-      "hybrid": [
+      "vector_ms": 10.5,
+      "rrf": [
         "SYS-54",
         "OPT-11",
         "SYS-53"
       ],
-      "hybrid_ms": 10.18,
-      "decision": "SYS-54"
+      "rrf_ms": 12.67,
+      "hybrid": [
+        "SYS-51",
+        "SYS-54",
+        "OPT-11"
+      ],
+      "hybrid_ms": 15.19,
+      "decision": "SYS-51"
     },
     {
       "station": "AOI-01",
@@ -395,20 +497,26 @@
       "text": [
         "SYS-51"
       ],
-      "text_ms": 1.48,
+      "text_ms": 2.78,
       "vector": [
         "OPT-11",
         "SYS-51",
         "SYS-53"
       ],
-      "vector_ms": 7.23,
+      "vector_ms": 12.51,
+      "rrf": [
+        "SYS-51",
+        "OPT-11",
+        "SYS-53"
+      ],
+      "rrf_ms": 12.65,
       "hybrid": [
         "SYS-51",
         "OPT-11",
         "SYS-53"
       ],
-      "hybrid_ms": 8.64,
-      "decision": null
+      "hybrid_ms": 11.22,
+      "decision": "SYS-51"
     },
     {
       "station": "AOI-01",
@@ -419,19 +527,25 @@
         "ID-31",
         "OPT-11"
       ],
-      "text_ms": 2.08,
+      "text_ms": 2.91,
       "vector": [
         "SYS-52",
         "QA-43",
         "QA-42"
       ],
-      "vector_ms": 8.64,
+      "vector_ms": 10.12,
+      "rrf": [
+        "SYS-52",
+        "OPT-11",
+        "ID-31"
+      ],
+      "rrf_ms": 11.77,
       "hybrid": [
         "SYS-52",
         "OPT-11",
         "ID-31"
       ],
-      "hybrid_ms": 9.73,
+      "hybrid_ms": 24.41,
       "decision": "SYS-52"
     },
     {
@@ -443,19 +557,25 @@
         "SYS-54",
         "NET-22"
       ],
-      "text_ms": 2.28,
+      "text_ms": 3.44,
       "vector": [
         "SYS-53",
         "ID-32",
         "QA-43"
       ],
-      "vector_ms": 8.4,
+      "vector_ms": 8.3,
+      "rrf": [
+        "SYS-53",
+        "NET-22",
+        "SYS-54"
+      ],
+      "rrf_ms": 11.2,
       "hybrid": [
         "SYS-53",
         "NET-22",
         "SYS-54"
       ],
-      "hybrid_ms": 11.83,
+      "hybrid_ms": 14.59,
       "decision": "SYS-53"
     },
     {
@@ -465,19 +585,25 @@
       "text": [
         "SYS-54"
       ],
-      "text_ms": 1.87,
+      "text_ms": 2.72,
       "vector": [
         "SYS-54",
         "QA-42",
         "OPT-11"
       ],
-      "vector_ms": 8.0,
+      "vector_ms": 9.06,
+      "rrf": [
+        "SYS-54",
+        "QA-42",
+        "OPT-11"
+      ],
+      "rrf_ms": 11.62,
       "hybrid": [
         "SYS-54",
         "QA-42",
         "OPT-11"
       ],
-      "hybrid_ms": 10.31,
+      "hybrid_ms": 10.83,
       "decision": "SYS-54"
     },
     {
@@ -489,19 +615,25 @@
         "CAM-62",
         "CAM-63"
       ],
-      "text_ms": 2.11,
+      "text_ms": 2.29,
       "vector": [
         "CAM-61",
         "CAM-62",
         "CAM-63"
       ],
-      "vector_ms": 8.41,
+      "vector_ms": 8.49,
+      "rrf": [
+        "CAM-61",
+        "CAM-62",
+        "CAM-63"
+      ],
+      "rrf_ms": 15.98,
       "hybrid": [
         "CAM-61",
         "CAM-62",
         "CAM-63"
       ],
-      "hybrid_ms": 16.83,
+      "hybrid_ms": 11.11,
       "decision": "CAM-61"
     },
     {
@@ -511,19 +643,25 @@
       "text": [
         "CAM-62"
       ],
-      "text_ms": 2.42,
+      "text_ms": 2.22,
       "vector": [
         "CAM-62",
         "CAM-61",
         "CAM-63"
       ],
-      "vector_ms": 7.3,
+      "vector_ms": 14.69,
+      "rrf": [
+        "CAM-62",
+        "CAM-61",
+        "CAM-63"
+      ],
+      "rrf_ms": 16.26,
       "hybrid": [
         "CAM-62",
         "CAM-61",
         "CAM-63"
       ],
-      "hybrid_ms": 8.21,
+      "hybrid_ms": 37.91,
       "decision": "CAM-62"
     },
     {
@@ -535,19 +673,25 @@
         "CAM-61",
         "CAM-62"
       ],
-      "text_ms": 1.53,
+      "text_ms": 4.93,
       "vector": [
         "CAM-63",
         "CAM-61",
         "CAM-62"
       ],
-      "vector_ms": 6.99,
+      "vector_ms": 27.12,
+      "rrf": [
+        "CAM-63",
+        "CAM-61",
+        "CAM-62"
+      ],
+      "rrf_ms": 20.82,
       "hybrid": [
         "CAM-63",
         "CAM-61",
         "CAM-62"
       ],
-      "hybrid_ms": 8.49,
+      "hybrid_ms": 15.78,
       "decision": "CAM-63"
     },
     {
@@ -557,19 +701,25 @@
       "text": [
         "CAM-64"
       ],
-      "text_ms": 1.77,
+      "text_ms": 1.94,
       "vector": [
         "CAM-64",
         "CAM-61",
         "CAM-63"
       ],
-      "vector_ms": 7.07,
+      "vector_ms": 14.02,
+      "rrf": [
+        "CAM-64",
+        "CAM-61",
+        "CAM-63"
+      ],
+      "rrf_ms": 22.13,
       "hybrid": [
         "CAM-64",
         "CAM-61",
         "CAM-63"
       ],
-      "hybrid_ms": 15.98,
+      "hybrid_ms": 15.58,
       "decision": "CAM-64"
     },
     {
@@ -577,19 +727,25 @@
       "query": "Was kostet ein Zugticket?",
       "expected": null,
       "text": [],
-      "text_ms": 1.45,
+      "text_ms": 3.72,
       "vector": [
         "QA-43",
         "SYS-51",
         "QA-42"
       ],
-      "vector_ms": 8.94,
+      "vector_ms": 12.18,
+      "rrf": [
+        "QA-43",
+        "SYS-51",
+        "QA-42"
+      ],
+      "rrf_ms": 16.47,
       "hybrid": [
         "QA-43",
         "SYS-51",
         "QA-42"
       ],
-      "hybrid_ms": 11.97,
+      "hybrid_ms": 20.34,
       "decision": null
     },
     {
@@ -597,19 +753,25 @@
       "query": "Wie wird das Wetter morgen?",
       "expected": null,
       "text": [],
-      "text_ms": 2.0,
+      "text_ms": 2.52,
       "vector": [
         "OPT-12",
         "SYS-51",
         "SYS-54"
       ],
-      "vector_ms": 9.07,
+      "vector_ms": 15.05,
+      "rrf": [
+        "OPT-12",
+        "SYS-51",
+        "SYS-54"
+      ],
+      "rrf_ms": 21.99,
       "hybrid": [
         "OPT-12",
         "SYS-51",
         "SYS-54"
       ],
-      "hybrid_ms": 9.77,
+      "hybrid_ms": 25.16,
       "decision": null
     },
     {
@@ -617,19 +779,25 @@
       "query": "Wer hat das Fußballspiel gewonnen?",
       "expected": null,
       "text": [],
-      "text_ms": 2.19,
+      "text_ms": 4.87,
       "vector": [
         "QA-41",
         "ID-32",
         "SYS-51"
       ],
-      "vector_ms": 8.33,
+      "vector_ms": 19.12,
+      "rrf": [
+        "QA-41",
+        "ID-32",
+        "SYS-51"
+      ],
+      "rrf_ms": 22.59,
       "hybrid": [
         "QA-41",
         "ID-32",
         "SYS-51"
       ],
-      "hybrid_ms": 10.44,
+      "hybrid_ms": 22.06,
       "decision": null
     },
     {
@@ -637,19 +805,25 @@
       "query": "Ist die Kantine schon geöffnet?",
       "expected": null,
       "text": [],
-      "text_ms": 1.75,
+      "text_ms": 2.9,
       "vector": [
         "CAM-62",
         "CAM-61",
         "CAM-63"
       ],
-      "vector_ms": 33.94,
+      "vector_ms": 14.64,
+      "rrf": [
+        "CAM-62",
+        "CAM-61",
+        "CAM-63"
+      ],
+      "rrf_ms": 14.9,
       "hybrid": [
         "CAM-62",
         "CAM-61",
         "CAM-63"
       ],
-      "hybrid_ms": 9.1,
+      "hybrid_ms": 20.71,
       "decision": null
     },
     {
@@ -657,19 +831,25 @@
       "query": "Wie spät ist es gerade?",
       "expected": null,
       "text": [],
-      "text_ms": 1.56,
+      "text_ms": 12.02,
       "vector": [
         "CAM-62",
         "CAM-61",
         "CAM-64"
       ],
-      "vector_ms": 11.36,
+      "vector_ms": 108.82,
+      "rrf": [
+        "CAM-62",
+        "CAM-61",
+        "CAM-64"
+      ],
+      "rrf_ms": 17.57,
       "hybrid": [
         "CAM-62",
         "CAM-61",
         "CAM-64"
       ],
-      "hybrid_ms": 9.19,
+      "hybrid_ms": 19.71,
       "decision": null
     },
     {
@@ -677,19 +857,25 @@
       "query": "Ich möchte einen Kaffee",
       "expected": null,
       "text": [],
-      "text_ms": 1.67,
+      "text_ms": 4.23,
       "vector": [
         "OPT-12",
         "SYS-51",
         "SYS-54"
       ],
-      "vector_ms": 7.69,
+      "vector_ms": 12.47,
+      "rrf": [
+        "OPT-12",
+        "SYS-51",
+        "SYS-54"
+      ],
+      "rrf_ms": 21.63,
       "hybrid": [
         "OPT-12",
         "SYS-51",
         "SYS-54"
       ],
-      "hybrid_ms": 9.01,
+      "hybrid_ms": 17.82,
       "decision": null
     }
   ]

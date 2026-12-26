@@ -9,6 +9,6 @@
  ["Das Werkstück fehlt im Bild.","SYS-54"],
  ["Der Prüfbericht fehlt.","SYS-53"],
  ["Das Bild ist zu hell.","OPT-13"],
- ["Ja, bitte.","yes"],
+ ["Ja bitte das Ticket erstellen.","yes"],
  ["Nein, danke.","no"]
 ]

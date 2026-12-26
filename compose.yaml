@@ -1,0 +1,38 @@
+name: werkdialog
+services:
+  database:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: werkdialog
+      POSTGRES_USER: werkdialog
+      POSTGRES_PASSWORD: ${WD_DB_PASSWORD:?Run the demo starter to generate a local password}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "werkdialog", "-d", "werkdialog"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  desk:
+    build: .
+    environment:
+      WD_DATABASE_URL: postgresql+psycopg://werkdialog:${WD_DB_PASSWORD:?missing local password}@database:5432/werkdialog
+      WD_ASR: ${WD_ASR:-base}
+    ports:
+      - "127.0.0.1:8040:8040"
+    volumes:
+      - models:/app/models
+    depends_on:
+      database:
+        condition: service_healthy
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8040/healthz',timeout=4).read()"]
+      start_period: 360s
+      interval: 5s
+      timeout: 6s
+      retries: 5
+volumes:
+  pg_data:
+  models:

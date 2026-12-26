@@ -1,15 +1,16 @@
 {
   "results": {
+    "model": "whisper-base",
     "codec": "PCMU/8000",
     "utterances": 12,
-    "word_error_rate": 0.1,
+    "word_error_rate": 0.1887,
     "service_cases": 10,
     "correct_article": 8,
     "confirmations": [
       "yes",
-      "no"
+      null
     ],
-    "median_asr_ms": 1009.5
+    "median_asr_ms": 1250.5
   },
   "examples": [
     {
@@ -19,9 +20,9 @@
       "edits": 0,
       "expected": "OPT-12",
       "decision": "OPT-12",
-      "tts_ms": 172,
-      "asr_ms": 1506,
-      "audio_ms": 1984
+      "tts_ms": 128,
+      "asr_ms": 2606,
+      "audio_ms": 1968
     },
     {
       "input": "Das Bild ist zu dunkel.",
@@ -30,20 +31,20 @@
       "edits": 0,
       "expected": "OPT-12",
       "decision": "OPT-12",
-      "tts_ms": 161,
-      "asr_ms": 1479,
-      "audio_ms": 1808
+      "tts_ms": 146,
+      "asr_ms": 1438,
+      "audio_ms": 1904
     },
     {
       "input": "Die Kamera liefert unscharfe Bilder.",
-      "recognized": "Die Kamera liefert unschafe Bilder.",
+      "recognized": "Die Kamera liefert und schaffe Bilder.",
       "words": 5,
-      "edits": 1,
+      "edits": 2,
       "expected": "OPT-11",
       "decision": "OPT-11",
-      "tts_ms": 255,
-      "asr_ms": 898,
-      "audio_ms": 2384
+      "tts_ms": 158,
+      "asr_ms": 1530,
+      "audio_ms": 2368
     },
     {
       "input": "Der Scanner kann den Code nicht lesen.",
@@ -52,9 +53,9 @@
       "edits": 3,
       "expected": "ID-31",
       "decision": "ID-31",
-      "tts_ms": 161,
-      "asr_ms": 1119,
-      "audio_ms": 2304
+      "tts_ms": 193,
+      "asr_ms": 1619,
+      "audio_ms": 2240
     },
     {
       "input": "Die Kamera ist offline.",
@@ -63,9 +64,9 @@
       "edits": 0,
       "expected": "NET-21",
       "decision": "NET-21",
-      "tts_ms": 134,
-      "asr_ms": 1083,
-      "audio_ms": 1856
+      "tts_ms": 146,
+      "asr_ms": 707,
+      "audio_ms": 1776
     },
     {
       "input": "Der Speicher ist voll.",
@@ -73,43 +74,43 @@
       "words": 4,
       "edits": 0,
       "expected": "SYS-51",
-      "decision": null,
-      "tts_ms": 124,
-      "asr_ms": 630,
-      "audio_ms": 1568
+      "decision": "SYS-51",
+      "tts_ms": 513,
+      "asr_ms": 1037,
+      "audio_ms": 1552
     },
     {
       "input": "Das Bild ist unscharf.",
-      "recognized": "Das Bild ist unscharf.",
+      "recognized": "Das Bild ist unschauf.",
       "words": 4,
-      "edits": 0,
+      "edits": 1,
       "expected": "OPT-11",
-      "decision": "OPT-11",
-      "tts_ms": 145,
-      "asr_ms": 1471,
+      "decision": "OPT-12",
+      "tts_ms": 126,
+      "asr_ms": 751,
       "audio_ms": 1952
     },
     {
       "input": "Das Werkstück fehlt im Bild.",
-      "recognized": "das Werkstück fehlt im Bild.",
+      "recognized": "das Werkstück fit im Bild.",
       "words": 5,
-      "edits": 0,
+      "edits": 1,
       "expected": "SYS-54",
       "decision": "SYS-54",
-      "tts_ms": 178,
-      "asr_ms": 936,
-      "audio_ms": 1936
+      "tts_ms": 132,
+      "asr_ms": 817,
+      "audio_ms": 1952
     },
     {
       "input": "Der Prüfbericht fehlt.",
-      "recognized": "Der Prüfterecht fehlt.",
+      "recognized": "Der Prüfter rechts fehlt.",
       "words": 3,
-      "edits": 1,
+      "edits": 2,
       "expected": "SYS-53",
-      "decision": "SYS-53",
-      "tts_ms": 109,
-      "asr_ms": 1254,
-      "audio_ms": 1696
+      "decision": "SYS-54",
+      "tts_ms": 171,
+      "asr_ms": 809,
+      "audio_ms": 1616
     },
     {
       "input": "Das Bild ist zu hell.",
@@ -117,32 +118,32 @@
       "words": 5,
       "edits": 0,
       "expected": "OPT-13",
-      "decision": "OPT-12",
-      "tts_ms": 112,
-      "asr_ms": 728,
-      "audio_ms": 1584
+      "decision": "OPT-13",
+      "tts_ms": 108,
+      "asr_ms": 1236,
+      "audio_ms": 1568
     },
     {
-      "input": "Ja, bitte.",
-      "recognized": "Ja, bitte.",
-      "words": 2,
+      "input": "Ja bitte das Ticket erstellen.",
+      "recognized": "Ja bitte das Ticket erstellen.",
+      "words": 5,
       "edits": 0,
       "expected": "yes",
       "decision": "yes",
-      "tts_ms": 92,
-      "asr_ms": 731,
-      "audio_ms": 1072
+      "tts_ms": 140,
+      "asr_ms": 1563,
+      "audio_ms": 1984
     },
     {
       "input": "Nein, danke.",
-      "recognized": "Nein, danke.",
+      "recognized": "Mein Danke!",
       "words": 2,
-      "edits": 0,
+      "edits": 1,
       "expected": "no",
-      "decision": "no",
-      "tts_ms": 80,
-      "asr_ms": 743,
-      "audio_ms": 1200
+      "decision": null,
+      "tts_ms": 133,
+      "asr_ms": 1265,
+      "audio_ms": 1184
     }
   ]
 }

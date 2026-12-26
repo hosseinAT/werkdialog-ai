@@ -1,0 +1,16 @@
+*
+!requirements.txt
+!alembic.ini
+!alembic/
+!benchmarks/
+!data/
+!scripts/
+!werkdialog/
+**/__pycache__/
+**/*.pyc
+**/.env*
+**/*.key
+**/*.pem
+**/*.wav
+**/*.bin
+**/*.onnx

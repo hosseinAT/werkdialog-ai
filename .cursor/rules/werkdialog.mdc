@@ -1,0 +1,12 @@
+---
+description: Regeln für den Sprachdienst und Änderungen am Datenmodell
+globs: ["werkdialog/**/*.py", "alembic/versions/*.py"]
+alwaysApply: false
+---
+
+- Nutze dieselbe Dialoglogik für HTTP und LiveKit. Kein Ticket ohne explizite Bestätigung und passende Artikelrevision.
+- Lege pro Änderung der Zustandsmaschine Tests für Abbruch, Konflikt und Wiederholung an.
+- Verarbeite nur synthetische Beispiele. Speichere keine Telefonnummern, Rohbilder, Audiodateien oder Gesprächstexte.
+- Nutze Alembic für Schemaänderungen. Führe Rollbacks ausschließlich in einer eigens angelegten Testdatenbank aus.
+- Aktualisiere bei geänderten HTTP-Verträgen docs/openapi.json und prüfe den Stationsclient.
+- Halte die Telefonie im isolierten Labor. Keine öffentlichen Rufnummern, Trunks oder Schlüssel eintragen.

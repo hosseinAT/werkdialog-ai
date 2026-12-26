@@ -110,7 +110,7 @@ class Speech:
 
         if not 1 <= len(text) <= 500:
             raise ValueError("Textlänge ungültig.")
-        cfg = SynthesisConfig(speaker_id=0, noise_scale=0.25, noise_w_scale=0.25, length_scale=0.98)
+        cfg = SynthesisConfig(speaker_id=0, noise_scale=0.0, noise_w_scale=0.0, length_scale=0.98)
         with self.speaking:
             chunks = [chunk.audio_int16_bytes for chunk in self.voice.synthesize(text, syn_config=cfg)]
         if not chunks:

@@ -7,6 +7,7 @@ from time import perf_counter
 
 from sqlalchemy.orm import Session
 
+from werkdialog.assets import ASR
 from werkdialog.db import engine
 from werkdialog.dialogue import NO, YES, normalize
 from werkdialog.retrieval import encoder, retrieve, supported
@@ -29,7 +30,7 @@ def evaluate_search() -> dict:
     with Session(engine()) as db:
         for station, q, expected in records:
             rec = {"station": station, "query": q, "expected": expected}
-            for mode in ("text", "vector", "hybrid"):
+            for mode in ("text", "vector", "rrf", "hybrid"):
                 start = perf_counter()
                 hits = retrieve(db, station, q, mode)
                 rec[mode] = [h.source.code for h in hits[:3]]
@@ -40,7 +41,7 @@ def evaluate_search() -> dict:
     results = {}
     valid = [r for r in rows if r["expected"]]
     unknown = [r for r in rows if not r["expected"]]
-    for mode in ("text", "vector", "hybrid"):
+    for mode in ("text", "vector", "rrf", "hybrid"):
         results[mode] = dict(
             questions=len(valid),
             first=sum(r[mode][:1] == [r["expected"]] for r in valid),
@@ -90,14 +91,17 @@ def evaluate_voice() -> dict:
                     audio_ms=round(len(packet) / 8),
                 )
             )
+    service = [r for r in rows if r["expected"] not in {"yes", "no"}]
+    confirmations = [r["decision"] for r in rows if r["expected"] in {"yes", "no"}]
     return {
         "results": {
+            "model": ASR.name,
             "codec": "PCMU/8000",
             "utterances": len(rows),
             "word_error_rate": round(sum(r["edits"] for r in rows) / sum(r["words"] for r in rows), 4),
-            "service_cases": len(rows) - 2,
-            "correct_article": sum(r["expected"] == r["decision"] for r in rows[:-2]),
-            "confirmations": [r["decision"] for r in rows[-2:]],
+            "service_cases": len(service),
+            "correct_article": sum(r["expected"] == r["decision"] for r in service),
+            "confirmations": confirmations,
             "median_asr_ms": median(r["asr_ms"] for r in rows),
         },
         "examples": rows,
