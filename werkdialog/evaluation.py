@@ -23,8 +23,8 @@ def distance(a: list[str], b: list[str]) -> int:
     return row[-1]
 
 
-def evaluate_search() -> dict:
-    records = json.loads(Path("data/queries.json").read_bytes())
+def evaluate_search(dataset: str = "queries") -> dict:
+    records = json.loads(Path(f"data/{dataset}.json").read_bytes())
     encoder()
     rows = []
     with Session(engine()) as db:
@@ -111,7 +111,12 @@ def evaluate_voice() -> dict:
 def main():
     directory = Path("runtime/reports")
     directory.mkdir(exist_ok=True, parents=True)
-    for name, evaluator in [("search", evaluate_search), ("speech", evaluate_voice)]:
+    voice_file = "speech-small" if ASR.name == "whisper-small" else "speech"
+    for name, evaluator in [
+        ("search", evaluate_search),
+        ("challenge", lambda: evaluate_search("challenge")),
+        (voice_file, evaluate_voice),
+    ]:
         report = evaluator()
         (directory / f"{name}.json").write_text(
             json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"

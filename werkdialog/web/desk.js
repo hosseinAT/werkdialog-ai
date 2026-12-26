@@ -19,7 +19,8 @@ const methods = {
   rrf: "Rangfusion",
   hybrid: "Hybrid mit Neusortierung",
 };
-let state,
+let retry,
+  state,
   busy = false,
   playing = null,
   active = "desk",
@@ -210,6 +211,7 @@ function draw(reply) {
 }
 async function start() {
   stopAudio();
+  retry = null;
   const result = await request("calls", { station: $("station").value });
   $("messages").replaceChildren();
   draw(result);
@@ -230,11 +232,15 @@ function submit(value) {
   if (!value.trim()) return;
   stopAudio();
   work(async () => {
-    const next = await request("calls/" + state.id + "/turn", {
-      version: state.version,
-      command_id: crypto.randomUUID(),
-      text: value,
-    });
+    // If the server committed but the reply was lost, replay the same command.
+    if (!retry || retry.text !== value || retry.version !== state.version)
+      retry = {
+        version: state.version,
+        command_id: crypto.randomUUID(),
+        text: value,
+      };
+    const next = await request("calls/" + state.id + "/turn", retry);
+    retry = null;
     bubble("Eingabe", value, true);
     draw(next);
   }, "Prüfe Meldung und Gesprächsstand …");
@@ -474,7 +480,7 @@ async function results() {
   const r = await request("benchmarks"),
     report = r[$("asrReport").value],
     v = report.results,
-    s = r.search.results;
+    s = r[$("searchReport").value].results;
   table(
     "rankings",
     ["Verfahren", "Rang 1", "Top 3", "Median"],
@@ -488,9 +494,13 @@ async function results() {
   $("gateInfo").textContent =
     "Mit Mindestanforderungen wurden " +
     s.hybrid_after_gate.correct +
-    " fachliche Fragen korrekt zugeordnet. Bei " +
+    " von " +
+    s.hybrid.questions +
+    " Störungen richtig zugeordnet. Bei " +
     s.hybrid_after_gate.abstained +
-    " fachfremden Fragen enthielt sich das System.";
+    " von " +
+    s.hybrid_after_gate.unknown +
+    " fachfremden Fragen wurde kein Vorschlag angezeigt.";
   $("speechStats").textContent =
     v.correct_article +
     " / " +
@@ -515,6 +525,7 @@ async function results() {
     ]),
   );
 }
+$("searchReport").onchange = () => work(results);
 $("asrReport").onchange = () => work(results);
 function navigate(id) {
   stopAudio();

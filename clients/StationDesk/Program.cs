@@ -60,7 +60,8 @@ catch (OperationCanceledException)
 }
 catch (Exception error) when (error is IOException or HttpRequestException or JsonException or InvalidDataException or UnauthorizedAccessException)
 {
-    Console.Error.WriteLine($"Anfrage fehlgeschlagen ({error.GetType().Name}). Lokale Demo und Eingabe prüfen.");
+    var reason = error is HttpRequestException { StatusCode: { } status } ? $"HTTP {(int)status}" : error.GetType().Name;
+    Console.Error.WriteLine($"Anfrage fehlgeschlagen ({reason}). Lokale Demo und Eingabe prüfen.");
     return 1;
 }
 
@@ -83,7 +84,11 @@ sealed class StationClient(HttpClient client)
 
     public async Task<Article?> LookupAsync(string station, string query, CancellationToken token)
     {
-        using var response = await client.PostAsJsonAsync("search", new { station, query, mode = "hybrid" }, token);
+        // A bounded payload supplies the Content-Length required by the local API.
+        var body = JsonSerializer.SerializeToUtf8Bytes(new { station, query, mode = "hybrid" });
+        using var content = new ByteArrayContent(body);
+        content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+        using var response = await client.PostAsync("search", content, token);
         response.EnsureSuccessStatusCode();
         var result = await response.Content.ReadFromJsonAsync<Results>(token) ?? throw new InvalidDataException();
         var match = result.Hits.FirstOrDefault()?.Source;

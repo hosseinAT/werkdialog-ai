@@ -252,7 +252,7 @@ def play(key: UUID, version: int) -> Response:
 def benchmarks() -> dict:
     return {
         name: json.loads(Path(f"benchmarks/{name}.json").read_bytes())
-        for name in ("search", "speech", "speech-small")
+        for name in ("search", "challenge", "speech", "speech-small")
     }
 
 

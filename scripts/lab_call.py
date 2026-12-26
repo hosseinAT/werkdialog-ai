@@ -1,4 +1,4 @@
-"""One synthetic SIP call to a fixed loopback extension. No PSTN or registration."""
+"""Synthetic SIP calls to a fixed loopback extension. No PSTN or registration."""
 
 import audioop
 import json
@@ -166,9 +166,9 @@ def utterance(text: str) -> bytes:
     return audioop.lin2ulaw(pcm16(resample(audio, synthesis.rate, 8000)), 2)
 
 
-def run():
+def run(accept: bool = True):
     problem = utterance("Die Beleuchtung ist ausgefallen.")
-    consent = utterance("Ja bitte das Ticket erstellen.")
+    consent = utterance("Ja bitte das Ticket erstellen." if accept else "Nein, danke.")
     with Session(engine()) as db:
         before = set(db.scalars(select(Call.id).where(Call.channel == "sip")))
     phone = LabPhone()
@@ -180,9 +180,15 @@ def run():
             outcomes = list(
                 db.scalars(select(Turn.outcome).where(Turn.call_id == call.id).order_by(Turn.sequence))
             )
-            assert outcomes == ["proposed", "accepted"], outcomes
-            ticket = db.scalars(select(Ticket).where(Ticket.call_id == call.id)).one()
-            assert ticket.article == "OPT-12" and call.phase == "created"
+            tickets = list(db.scalars(select(Ticket).where(Ticket.call_id == call.id)))
+            assert call.article == "OPT-12"
+            if accept:
+                assert outcomes == ["proposed", "accepted"], outcomes
+                assert len(tickets) == 1 and tickets[0].article == "OPT-12" and call.phase == "created"
+            else:
+                # A misheard refusal must either cancel or prompt for clarification.
+                assert outcomes in (["proposed", "declined"], ["proposed", "unclear"]), outcomes
+                assert call.phase in {"cancelled", "confirm"} and not tickets
             print(
                 json.dumps(
                     {
@@ -191,8 +197,9 @@ def run():
                         "inbound_rtp": phone.received,
                         "voiced_reply_packets": audio,
                         "outcomes": outcomes,
-                        "article": ticket.article,
-                        "tickets": 1,
+                        "article": call.article,
+                        "case": "positive" if accept else "negative",
+                        "tickets": len(tickets),
                     }
                 ),
                 flush=True,
@@ -203,3 +210,4 @@ def run():
 
 if __name__ == "__main__":
     run()
+    run(accept=False)

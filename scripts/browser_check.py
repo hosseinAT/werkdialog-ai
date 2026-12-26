@@ -54,6 +54,8 @@ def check(url: str):
         expect(el("#hits")).to_contain_text("Vektorrang –")
         el('[data-page="results"]').click()
         expect(el("#transcripts tr")).to_have_count(13)
+        el("#searchReport").select_option("challenge")
+        expect(el("#gateInfo")).to_contain_text("11 von 18")
         el("#asrReport").select_option("speech-small")
         expect(el("#speechStats")).to_contain_text("10 / 10")
         el('[data-page="desk"]').click()
